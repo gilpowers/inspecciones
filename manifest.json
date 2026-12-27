@@ -1,6 +1,6 @@
 {
-  "name": "MinaCheck — Inspecciones en Mina",
-  "short_name": "MinaCheck",
+  "name": "Inspecciones",
+  "short_name": "Inspecciones",
   "description": "Aplicación PWA offline-first para inspecciones técnicas y de seguridad en faena minera por sectores con fotos y reportes PDF.",
   "start_url": "./index.html",
   "display": "standalone",
