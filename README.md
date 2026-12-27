@@ -1,4 +1,4 @@
-# MinaCheck — Inspecciones en Mina (PWA)
+# Inspecciones — App Móvil para Mina (PWA)
 
 Aplicación web progresiva (**PWA**) *offline-first* para inspecciones técnicas y de seguridad en faena minera, optimizada para **iPhone (Safari)** y **Android (Chrome)**.
 
