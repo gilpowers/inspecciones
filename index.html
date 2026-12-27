@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MinaCheck" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>MinaCheck — Inspecciones en Mina</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1c2842;
+      --border: #2a3a5c;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --amber: #f59e0b;
+      --ok: #10b981;
+      --danger: #ef4444;
+      --info: #38bdf8;
+      --radius: 14px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-top: var(--safe-top);
+      padding-bottom: calc(74px + var(--safe-bottom));
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 17, 32, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; }
+    .brand-badge {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      display: grid; place-items: center; color: #0b1120; font-weight: 900;
+    }
+    .net-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.75rem; font-weight: 700; padding: 5px 10px;
+      border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+    }
+    .net-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+    .net-pill.offline .net-dot { background: var(--amber); }
+    .net-pill.offline { border-color: rgba(245, 158, 11, 0.5); color: #fde68a; }
+
+    main {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
+      flex: 1;
+    }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
+    .card-title { font-size: 1rem; font-weight: 700; margin: 0 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .section-subtitle {
+      font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--amber); margin: 16px 0 10px; padding-bottom: 5px; border-bottom: 1px solid var(--border);
+    }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
+    input[type="text"], input[type="datetime-local"], select, textarea {
+      width: 100%; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; color: var(--text); padding: 12px; font-size: 1rem; font-family: inherit; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--amber); box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2); }
+    textarea { min-height: 72px; resize: vertical; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .type-btn { background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 11px; padding: 12px 6px; color: var(--text); font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .type-btn.active { border-color: var(--amber); background: rgba(245, 158, 11, 0.16); color: #fde68a; }
+
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd; padding: 5px 11px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+    }
+    .chip button { background: none; border: none; color: #bae6fd; cursor: pointer; font-weight: 900; padding: 0; font-size: 1rem; line-height: 1; }
+
+    .pill-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
+    .select-pill {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 8px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .select-pill.active { background: rgba(168, 85, 247, 0.22); border-color: #c084fc; color: #f3e8ff; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px 16px; border-radius: 12px; border: none; font-size: 0.96rem; font-weight: 700; cursor: pointer; font-family: inherit; text-decoration: none; }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--amber); color: #0b1120; }
+    .btn-success { background: var(--ok); color: #042f2e; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .btn-sm { padding: 9px 13px; font-size: 0.84rem; width: auto; white-space: nowrap; }
+
+    .check-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    .check-item-header { font-size: 0.92rem; font-weight: 600; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .cat-tag { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; background: rgba(56, 189, 248, 0.15); color: #7dd3fc; white-space: nowrap; }
+    .cat-tag.seg { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+    .cat-tag.geo { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; }
+    .tri-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .tri-btn { padding: 10px 6px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-weight: 700; font-size: 0.84rem; cursor: pointer; }
+    .tri-btn.ok.active { background: rgba(16, 185, 129, 0.22); border-color: var(--ok); color: #6ee7b7; }
+    .tri-btn.fail.active { background: rgba(239, 68, 68, 0.22); border-color: var(--danger); color: #fca5a5; }
+    .tri-btn.na.active { background: rgba(148, 163, 184, 0.2); border-color: #94a3b8; color: #e2e8f0; }
+
+    .photo-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .photo-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .photo-card img { width: 100%; max-height: 240px; object-fit: cover; display: block; background: #000; }
+    .photo-body { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .photo-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted); }
+
+    .sector-chip { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(148, 163, 184, 0.16); color: var(--text); }
+    .badge-ok { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .badge-warn { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
+    .badge-danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.97);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 8px calc(8px + var(--safe-bottom));
+    }
+    .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.74rem; font-weight: 700; cursor: pointer; padding: 4px; }
+    .nav-btn.active { color: var(--amber); }
+    .nav-icon { font-size: 1.25rem; line-height: 1; }
+    .hidden { display: none !important; }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .row { display: flex; gap: 8px; align-items: center; }
+
+    .toast {
+      position: fixed;
+      top: calc(64px + var(--safe-top)); left: 50%; transform: translateX(-50%);
+      background: #1e293b; border: 1px solid var(--amber); color: var(--text);
+      padding: 9px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 700;
+      z-index: 120; box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+
+    .pdf-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(2, 6, 23, 0.94);
+      display: flex;
+      flex-direction: column;
+      padding: calc(12px + var(--safe-top)) 12px calc(12px + var(--safe-bottom));
+    }
+    .pdf-modal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto 10px;
+    }
+    .pdf-sheet {
+      flex: 1;
+      overflow-y: auto;
+      background: #ffffff;
+      color: #0f172a;
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      border-radius: 10px;
+      padding: 20px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .pdf-sheet h1 { margin: 0 0 6px; font-size: 18px; color: #0f172a; }
+    .pdf-sheet h2 { margin: 16px 0 6px; font-size: 14px; background: #f1f5f9; padding: 6px 10px; border-left: 4px solid #f59e0b; }
+    .pdf-sheet table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 12px; }
+    .pdf-sheet th, .pdf-sheet td { border: 1px solid #cbd5e1; padding: 5px 8px; text-align: left; }
+    .pdf-sheet th { background: #f8fafc; }
+    .pdf-photo-row { display: flex; gap: 12px; margin: 8px 0; align-items: flex-start; border: 1px solid #e2e8f0; padding: 8px; border-radius: 6px; }
+    .pdf-photo-row img { width: 140px; height: 105px; object-fit: cover; border-radius: 4px; flex-shrink: 0; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #pdfModal, #pdfModal * { visibility: visible; }
+      #pdfModal { position: static; background: #fff; padding: 0; }
+      .pdf-modal-bar { display: none !important; }
+      .pdf-sheet { overflow: visible; max-width: none; padding: 0; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">⛏</div>
+      <div>
+        <div>MinaCheck</div>
+        <div style="font-size:0.7rem;color:var(--muted);font-weight:600;">Inspección Offline en Faena</div>
+      </div>
+    </div>
+    <div id="netPill" class="net-pill">
+      <span class="net-dot"></span>
+      <span id="netText">En línea</span>
+    </div>
+  </header>
+
+  <div id="toast" class="toast"></div>
+
+  <main>
+    <section id="viewInspect"></section>
+    <section id="viewHistory" class="hidden"></section>
+    <section id="viewSettings" class="hidden"></section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="inspect" onclick="switchTab('inspect')">
+      <span class="nav-icon">📋</span><span>Inspección</span>
+    </button>
+    <button class="nav-btn" data-tab="history" onclick="switchTab('history')">
+      <span class="nav-icon">🗂️</span><span>Historial</span>
+    </button>
+    <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">
+      <span class="nav-icon">☁️</span><span>Offline / Nube</span>
+    </button>
+  </nav>
+
+  <!-- PDF / Printable Report Modal -->
+  <div id="pdfModal" class="pdf-modal hidden">
+    <div class="pdf-modal-bar">
+      <div style="font-weight:700;font-size:0.94rem;">📄 Informe de Inspección</div>
+      <div class="row">
+        <a id="pdfDirectLink" class="btn btn-primary btn-sm" href="#" download="informe.pdf">📥 Descargar .PDF</a>
+        <button type="button" class="btn btn-success btn-sm" onclick="window.print()">🖨️ Imprimir / PDF</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closePdfModal()">✕ Cerrar</button>
+      </div>
+    </div>
+    <div id="pdfSheet" class="pdf-sheet"></div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. CATALOGS (Listos para poblar desde tus tablas CSV)
+    // =========================================================
+    const CATALOGS = {
+      minas: ['Mina Norte', 'Mina Sur', 'Mina Central', 'Mina Este', 'Mina Oeste'],
+      vetas: ['Veta Principal', 'Veta Esperanza', 'Veta San José', 'Veta Contacto', 'Veta Sur'],
+      inspectores: [
+        'Carlos Rojas (Geomecánica)',
+        'María González (Prevención)',
+        'Juan Pérez (Operaciones)',
+        'Andrea Silva (Geología)',
+        'Pedro Muñoz (Jefe de Turno)'
+      ],
+      fortificaciones: [
+        'Pernos helicoidales',
+        'Pernos Split Set',
+        'Malla bizcocho / electrosoldada',
+        'Shotcrete',
+        'Marcos metálicos',
+        'Cables de acero',
+        'Sin fortificación'
+      ]
+    };
+
+    const SECTOR_TEMPLATES = {
+      habilitacion: [
+        { id: 'hab_marina', cat: 'Habilitación', label: 'Marina (extracción / despeje)' },
+        { id: 'hab_serv',   cat: 'Habilitación', label: 'Servicios (aire, agua industrial, energía)' },
+        { id: 'hab_agua',   cat: 'Habilitación', label: 'Agua (infiltraciones / drenaje)' },
+        { id: 'hab_barro',  cat: 'Habilitación', label: 'Barro / estado de piso y carpeta' }
+      ],
+      geomecanica: [
+        { id: 'geo_cal',    cat: 'Geomecánica',  label: 'Calidad geomecánica del macizo' },
+        { id: 'geo_marcas', cat: 'Geomecánica',  label: 'Marcas geológicas / trazado' },
+        { id: 'geo_fort',   cat: 'Geomecánica',  label: 'Fortificaciones instaladas', isFortification: true }
+      ],
+      seguridad: [
+        { id: 'seg_epp',    cat: 'Seguridad',    label: 'Uso correcto de EPP completo y autorrescatador' },
+        { id: 'seg_sen',    cat: 'Seguridad',    label: 'Señalización, segregación y loros' },
+        { id: 'seg_gas',    cat: 'Seguridad',    label: 'Monitoreo de gases (O₂, CO, NO₂, explosividad)' },
+        { id: 'seg_ref',    cat: 'Seguridad',    label: 'Refugios mineros y vías de evacuación despejadas' },
+        { id: 'seg_loto',   cat: 'Seguridad',    label: 'Bloqueo y etiquetado (LOTO) / Orden y aseo' }
+      ]
+    };
+
+    // =========================================================
+    // 2. RESILIENT OFFLINE STORAGE (IndexedDB + Memory Fallback)
+    // =========================================================
+    const DB_NAME = 'MinaCheckDB_v2';
+    let db = null;
+    let useMemoryFallback = false;
+    let memoryStore = [];
+
+    function openDB() {
+      return new Promise((resolve) => {
+        try {
+          if (!window.indexedDB) { useMemoryFallback = true; return resolve(null); }
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            if (!e.target.result.objectStoreNames.contains('inspections')) {
+              e.target.result.createObjectStore('inspections', { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = (e) => { db = e.target.result; resolve(db); };
+          req.onerror = () => { useMemoryFallback = true; resolve(null); };
+        } catch (err) { useMemoryFallback = true; resolve(null); }
+      });
+    }
+    function saveInspectionDB(insp) {
+      if (useMemoryFallback || !db) {
+        const idx = memoryStore.findIndex(x => x.id === insp.id);
+        if (idx >= 0) memoryStore[idx] = insp;
+        else memoryStore.unshift(insp);
+        return Promise.resolve();
+      }
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction('inspections', 'readwrite');
+          tx.objectStore('inspections').put(insp);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch (e) { resolve(); }
+      });
+    }
+    function getAllInspectionsDB() {
+      if (useMemoryFallback || !db) return Promise.resolve([...memoryStore].sort((a, b) => b.createdAt - a.createdAt));
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction('inspections', 'readonly');
+          const req = tx.objectStore('inspections').getAll();
+          req.onsuccess = () => resolve((req.result || []).sort((a, b) => b.createdAt - a.createdAt));
+          req.onerror = () => resolve([]);
+        } catch (e) { resolve([]); }
+      });
+    }
+    function deleteInspectionDB(id) {
+      if (useMemoryFallback || !db) { memoryStore = memoryStore.filter(x => x.id !== id); return Promise.resolve(); }
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction('inspections', 'readwrite');
+          tx.objectStore('inspections').delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch (e) { resolve(); }
+      });
+    }
+
+    // =========================================================
+    // 3. APP STATE
+    // =========================================================
+    let state = {
+      tab: 'inspect',
+      inspections: [],
+      activeId: null,
+      currentSector: null,
+      viewingReportId: null,
+      lastPdfBlobUrl: null
+    };
+
+    let draft = {
+      type: 'mixta',
+      mina: CATALOGS.minas[0],
+      veta: CATALOGS.vetas[0],
+      nivel: '',
+      inspectors: [],
+      selectedInspector: CATALOGS.inspectores[0],
+      fecha: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16),
+      obs: '',
+      entryPhotos: []
+    };
+
+    function getActiveInspection() { return state.inspections.find(i => i.id === state.activeId) || null; }
+
+    function formatDateTimeNow() {
+      const d = new Date();
+      return d.toLocaleDateString('es-CL') + ' ' + d.toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function createBlankSector(type) {
+      const items = [];
+      if (type === 'tecnica' || type === 'mixta') {
+        SECTOR_TEMPLATES.habilitacion.forEach(t => items.push({ ...t, status: '', severity: 'Media', note: '' }));
+        SECTOR_TEMPLATES.geomecanica.forEach(t => items.push({ ...t, status: '', severity: 'Media', note: '', selectedFortifications: [] }));
+      }
+      if (type === 'seguridad' || type === 'mixta') {
+        SECTOR_TEMPLATES.seguridad.forEach(t => items.push({ ...t, status: '', severity: 'Media', note: '' }));
+      }
+      return {
+        id: 'sec_' + Date.now(),
+        name: '',
+        startedAt: formatDateTimeNow(),
+        closedAt: null,
+        items,
+        photos: [],
+        generalComment: ''
+      };
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    function compressImage(file, maxDim = 1024, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+              else { w = Math.round(w * maxDim / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve({ dataUrl: canvas.toDataURL('image/jpeg', quality), width: w, height: h });
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // =========================================================
+    // 4. NAVIGATION & RENDER
+    // =========================================================
+    function switchTab(tab) {
+      state.tab = tab;
+      state.viewingReportId = null;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.getElementById('viewInspect').classList.toggle('hidden', tab !== 'inspect');
+      document.getElementById('viewHistory').classList.toggle('hidden', tab !== 'history');
+      document.getElementById('viewSettings').classList.toggle('hidden', tab !== 'settings');
+      render();
+    }
+
+    function render() {
+      if (state.tab === 'inspect') renderInspect();
+      if (state.tab === 'history') renderHistory();
+      if (state.tab === 'settings') renderSettings();
+    }
+
+    function addInspectorFromList() {
+      const sel = document.getElementById('fInspectorSelect');
+      const name = sel ? sel.value : draft.selectedInspector;
+      if (!name) return;
+      if (!draft.inspectors.includes(name)) draft.inspectors.push(name);
+      else showToast('Ese inspector ya está agregado');
+      renderInspect();
+    }
+
+    function removeInspector(idx) {
+      draft.inspectors.splice(idx, 1);
+      renderInspect();
+    }
+
+    function toggleFortification(itemIdx, fortName) {
+      const item = state.currentSector.items[itemIdx];
+      if (!item.selectedFortifications) item.selectedFortifications = [];
+      const i = item.selectedFortifications.indexOf(fortName);
+      if (i >= 0) item.selectedFortifications.splice(i, 1);
+      else item.selectedFortifications.push(fortName);
+      renderInspect();
+    }
+
+    async function handleEntryPhotoUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      for (const file of files) {
+        const res = await compressImage(file);
+        draft.entryPhotos.push({
+          id: 'eph_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          dataUrl: res.dataUrl, width: res.width, height: res.height,
+          comment: '', tag: 'Ingreso / EPP', time: formatDateTimeNow()
+        });
+      }
+      event.target.value = '';
+      renderInspect();
+      showToast(`${files.length} foto(s) de ingreso agregada(s)`);
+    }
+
+    function renderInspect() {
+      const container = document.getElementById('viewInspect');
+      const active = getActiveInspection();
+
+      if (!active) {
+        container.innerHTML = `
+          <div class="card">
+            <h2 class="card-title">Nueva Inspección en Mina</h2>
+            <p class="muted" style="margin-top:-6px;margin-bottom:14px;">
+              Registra ubicación, inspectores (desde lista) y fotos de ingreso / EPP. Funciona 100% sin señal dentro de la mina.
+            </p>
+
+            <div class="field">
+              <label>Tipo de formulario</label>
+              <div class="type-grid">
+                <button type="button" class="type-btn ${draft.type==='tecnica'?'active':''}" onclick="draft.type='tecnica';renderInspect()">🔧 Técnica</button>
+                <button type="button" class="type-btn ${draft.type==='seguridad'?'active':''}" onclick="draft.type='seguridad';renderInspect()">🦺 Seguridad</button>
+                <button type="button" class="type-btn ${draft.type==='mixta'?'active':''}" onclick="draft.type='mixta';renderInspect()">📋 Ambas</button>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label>Mina</label>
+                <select onchange="draft.mina = this.value">
+                  ${CATALOGS.minas.map(m => `<option value="${m}" ${draft.mina===m?'selected':''}>${m}</option>`).join('')}
+                </select>
+              </div>
+              <div class="field">
+                <label>Veta</label>
+                <select onchange="draft.veta = this.value">
+                  ${CATALOGS.vetas.map(v => `<option value="${v}" ${draft.veta===v?'selected':''}>${v}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label>Nivel (escrito a mano)</label>
+                <input type="text" value="${escapeAttr(draft.nivel)}" placeholder="Ej: Nivel 1200" oninput="draft.nivel = this.value" />
+              </div>
+              <div class="field">
+                <label>Fecha y hora ingreso</label>
+                <input type="datetime-local" value="${draft.fecha}" onchange="draft.fecha = this.value" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Inspectores (${draft.inspectors.length})</label>
+              <div class="row">
+                <select id="fInspectorSelect" onchange="draft.selectedInspector = this.value">
+                  ${CATALOGS.inspectores.map(ins => `<option value="${escapeAttr(ins)}" ${draft.selectedInspector===ins?'selected':''}>${escapeHtml(ins)}</option>`).join('')}
+                </select>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="addInspectorFromList()">➕ Agregar</button>
+              </div>
+              ${draft.inspectors.length ? `
+                <div class="chip-wrap">
+                  ${draft.inspectors.map((name, i) => `
+                    <span class="chip">${escapeHtml(name)} <button type="button" onclick="removeInspector(${i})">×</button></span>
+                  `).join('')}
+                </div>` : '<div class="muted" style="margin-top:5px;font-size:0.78rem;">Selecciona uno o más inspectores de la lista y presiona Agregar.</div>'}
+            </div>
+
+            <div class="field">
+              <label>Observación general de ingreso</label>
+              <textarea placeholder="Condiciones de ingreso, revisión de EPP, charla..." oninput="draft.obs = this.value">${escapeHtml(draft.obs)}</textarea>
+            </div>
+
+            <div class="field">
+              <label>Fotos de Ingreso / EPP (${draft.entryPhotos.length})</label>
+              <input id="entryPhotoInput" type="file" accept="image/*" capture="environment" multiple class="hidden" onchange="handleEntryPhotoUpload(event)" />
+              <button type="button" class="btn btn-secondary" onclick="document.getElementById('entryPhotoInput').click()">📷 Tomar / Adjuntar Foto de Ingreso</button>
+              ${draft.entryPhotos.length ? `
+                <div class="photo-list">
+                  ${draft.entryPhotos.map((p, idx) => `
+                    <div class="photo-card">
+                      <img src="${p.dataUrl}" alt="Foto ingreso" />
+                      <div class="photo-body">
+                        <div class="photo-meta">
+                          <span>Ingreso #${idx + 1} · ${p.time}</span>
+                          <button type="button" class="btn btn-danger btn-sm" onclick="draft.entryPhotos.splice(${idx},1);renderInspect()">Eliminar</button>
+                        </div>
+                        <input type="text" placeholder="Comentario (ej: EPP verificado)..." value="${escapeAttr(p.comment)}" oninput="draft.entryPhotos[${idx}].comment = this.value" />
+                      </div>
+                    </div>`).join('')}
+                </div>` : ''}
+            </div>
+
+            <button class="btn btn-primary" onclick="startInspection()">▶ Iniciar Recorrido (Ir al Primer Sector)</button>
+          </div>
+        `;
+        return;
+      }
+
+      const totalPhotos = active.entryPhotos.length + active.sectors.reduce((s, x) => s + x.photos.length, 0) + (state.currentSector ? state.currentSector.photos.length : 0);
+      const locationTitle = `${active.mina} · ${active.veta} · ${active.nivel}`;
+
+      let html = `
+        <div class="card" style="border-color: rgba(245,158,11,0.5);">
+          <div class="card-title" style="margin-bottom:4px;">
+            <span>⛏ ${escapeHtml(locationTitle)}</span>
+            <span class="badge badge-warn">En curso</span>
+          </div>
+          <div class="muted">
+            Inspectores: <strong>${escapeHtml(active.inspectors.join(', '))}</strong><br/>
+            <strong>${active.sectors.length}</strong> sector(es) cerrado(s) · <strong>${totalPhotos}</strong> foto(s) totales
+          </div>
+        </div>
+      `;
+
+      if (!state.currentSector) {
+        html += `
+          <div class="card">
+            <div class="card-title"><span>✅ Sectores cerrados (${active.sectors.length})</span></div>
+            ${active.sectors.map((s, idx) => {
+              const fails = s.items.filter(i => i.status === 'Hallazgo').length;
+              return `
+                <div class="sector-chip">
+                  <div>
+                    <div style="font-weight:700;font-size:0.9rem;">${idx + 1}. ${escapeHtml(s.name)}</div>
+                    <div class="muted" style="font-size:0.78rem;">${s.closedAt || s.startedAt} · ${s.photos.length} foto(s) · ${fails > 0 ? `<span style="color:#fca5a5;">${fails} hallazgo(s)</span>` : 'Sin hallazgos'}</div>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" onclick="editSavedSector('${s.id}')">Editar</button>
+                </div>`;
+            }).join('')}
+
+            <div class="stack" style="margin-top:16px;">
+              <button type="button" class="btn btn-primary" onclick="openNewSector()">➕ Agregar Nuevo Sector (#${active.sectors.length + 1})</button>
+              <button type="button" class="btn btn-success" onclick="finishInspection()">🏁 Finalizar Recorrido (Salida de Mina)</button>
+            </div>
+          </div>
+        `;
+        container.innerHTML = html;
+        return;
+      }
+
+      const sec = state.currentSector;
+      const isEditingExisting = active.sectors.some(s => s.id === sec.id);
+      const sectorNumber = isEditingExisting ? (active.sectors.findIndex(s => s.id === sec.id) + 1) : (active.sectors.length + 1);
+
+      const renderGroup = (catName, tagClass) => {
+        const groupItems = sec.items.map((item, idx) => ({ item, idx })).filter(x => x.item.cat === catName);
+        if (!groupItems.length) return '';
+        return `
+          <div class="section-subtitle">${catName}</div>
+          ${groupItems.map(({ item, idx }) => `
+            <div class="check-item">
+              <div class="check-item-header">
+                <span>${item.label}</span>
+                <span class="cat-tag ${tagClass}">${item.cat}</span>
+              </div>
+
+              ${item.isFortification ? `
+                <div style="margin-bottom:8px;">
+                  <div class="muted" style="font-size:0.78rem;margin-bottom:4px;">Selecciona las fortificaciones instaladas:</div>
+                  <div class="pill-grid">
+                    ${CATALOGS.fortificaciones.map(f => {
+                      const activePill = (item.selectedFortifications || []).includes(f);
+                      return `<button type="button" class="select-pill ${activePill?'active':''}" onclick="toggleFortification(${idx}, '${escapeAttr(f)}')">${activePill?'✓ ':''}${escapeHtml(f)}</button>`;
+                    }).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              <div class="tri-group">
+                <button type="button" class="tri-btn ok ${item.status==='OK'?'active':''}" onclick="setCheckStatus(${idx}, 'OK')">✓ OK</button>
+                <button type="button" class="tri-btn fail ${item.status==='Hallazgo'?'active':''}" onclick="setCheckStatus(${idx}, 'Hallazgo')">⚠ Hallazgo</button>
+                <button type="button" class="tri-btn na ${item.status==='N/A'?'active':''}" onclick="setCheckStatus(${idx}, 'N/A')">— N/A</button>
+              </div>
+              ${item.status === 'Hallazgo' ? `
+                <div style="margin-top:8px;">
+                  <select onchange="state.currentSector.items[${idx}].severity = this.value">
+                    <option value="Baja" ${item.severity==='Baja'?'selected':''}>Criticidad: Baja</option>
+                    <option value="Media" ${item.severity==='Media'?'selected':''}>Criticidad: Media</option>
+                    <option value="Alta" ${item.severity==='Alta'?'selected':''}>Criticidad: Alta</option>
+                    <option value="Crítica" ${item.severity==='Crítica'?'selected':''}>Criticidad: CRÍTICA</option>
+                  </select>
+                </div>
+                <div style="margin-top:6px;">
+                  <input type="text" placeholder="Detalle del hallazgo o acción..." value="${escapeAttr(item.note)}" oninput="state.currentSector.items[${idx}].note = this.value" />
+                </div>` : ''}
+            </div>
+          `).join('')}
+        `;
+      };
+
+      html += `
+        <div class="card">
+          <div class="card-title">
+            <span>📍 ${sectorNumber === 1 && !isEditingExisting ? 'Primer Sector' : 'Sector #' + sectorNumber}</span>
+            <span class="badge">${sec.startedAt}</span>
+          </div>
+
+          <div class="field">
+            <label>Nombre del Sector / Postura</label>
+            <input type="text" value="${escapeAttr(sec.name)}" placeholder="Ej: Galería Norte — Estocada 4" oninput="state.currentSector.name = this.value" />
+          </div>
+
+          ${renderGroup('Habilitación', '')}
+          ${renderGroup('Geomecánica', 'geo')}
+          ${renderGroup('Seguridad', 'seg')}
+
+          <div class="section-subtitle">Fotos del Sector (${sec.photos.length})</div>
+          <div class="field">
+            <input id="photoInput" type="file" accept="image/*" capture="environment" multiple class="hidden" onchange="handlePhotoUpload(event)" />
+            <button type="button" class="btn btn-secondary" onclick="document.getElementById('photoInput').click()">📷 Tomar Foto / Adjuntar</button>
+            <div class="photo-list">
+              ${sec.photos.map((p, pIdx) => `
+                <div class="photo-card">
+                  <img src="${p.dataUrl}" alt="Foto" />
+                  <div class="photo-body">
+                    <div class="photo-meta">
+                      <span>Foto #${pIdx + 1} · ${p.time}</span>
+                      <button type="button" class="btn btn-danger btn-sm" onclick="removePhoto(${pIdx})">Eliminar</button>
+                    </div>
+                    <select onchange="state.currentSector.photos[${pIdx}].tag = this.value">
+                      <option value="Normal" ${p.tag==='Normal'?'selected':''}>Etiqueta: Registro normal</option>
+                      <option value="Observación" ${p.tag==='Observación'?'selected':''}>Etiqueta: Observación</option>
+                      <option value="Hallazgo Crítico" ${p.tag==='Hallazgo Crítico'?'selected':''}>Etiqueta: Hallazgo Crítico</option>
+                    </select>
+                    <textarea placeholder="Comentario de esta foto..." oninput="state.currentSector.photos[${pIdx}].comment = this.value">${escapeHtml(p.comment)}</textarea>
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Comentario general del sector</label>
+            <textarea placeholder="Observaciones adicionales de este sector..." oninput="state.currentSector.generalComment = this.value">${escapeHtml(sec.generalComment)}</textarea>
+          </div>
+
+          <div class="stack" style="margin-top:16px;">
+            <button type="button" class="btn btn-primary" onclick="closeSector()">✔ Cerrar Sector</button>
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    async function startInspection() {
+      const inspectors = draft.inspectors.length ? [...draft.inspectors] : [draft.selectedInspector];
+      const nivel = draft.nivel.trim() || 'Nivel S/N';
+
+      const insp = {
+        id: 'insp_' + Date.now(),
+        createdAt: Date.now(),
+        status: 'in_progress',
+        synced: false,
+        type: draft.type,
+        mina: draft.mina,
+        veta: draft.veta,
+        nivel,
+        inspectors,
+        fecha: draft.fecha,
+        obs: draft.obs.trim(),
+        entryPhotos: [...draft.entryPhotos],
+        sectors: []
+      };
+
+      await saveInspectionDB(insp);
+      state.inspections.unshift(insp);
+      state.activeId = insp.id;
+      state.currentSector = createBlankSector(insp.type);
+
+      draft.nivel = '';
+      draft.obs = '';
+      draft.entryPhotos = [];
+
+      showToast('Recorrido iniciado — Primer Sector');
+      renderInspect();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setCheckStatus(idx, status) { state.currentSector.items[idx].status = status; renderInspect(); }
+
+    async function handlePhotoUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      for (const file of files) {
+        const res = await compressImage(file);
+        state.currentSector.photos.push({
+          id: 'ph_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          dataUrl: res.dataUrl, width: res.width, height: res.height,
+          comment: '', tag: 'Normal', time: formatDateTimeNow()
+        });
+      }
+      event.target.value = '';
+      renderInspect();
+      showToast(`${files.length} foto(s) agregada(s)`);
+    }
+
+    function removePhoto(idx) { state.currentSector.photos.splice(idx, 1); renderInspect(); }
+
+    async function closeSector() {
+      const active = getActiveInspection();
+      const sec = state.currentSector;
+      if (!sec.name.trim()) { showToast('Escribe el nombre del sector antes de cerrarlo'); return; }
+      sec.closedAt = formatDateTimeNow();
+      const existingIdx = active.sectors.findIndex(s => s.id === sec.id);
+      if (existingIdx >= 0) active.sectors[existingIdx] = sec;
+      else active.sectors.push(sec);
+
+      await saveInspectionDB(active);
+      state.currentSector = null;
+      showToast(`Sector "${sec.name}" cerrado`);
+      renderInspect();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openNewSector() {
+      state.currentSector = createBlankSector(getActiveInspection().type);
+      renderInspect();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function editSavedSector(sectorId) {
+      const found = getActiveInspection().sectors.find(s => s.id === sectorId);
+      if (!found) return;
+      state.currentSector = JSON.parse(JSON.stringify(found));
+      renderInspect();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function finishInspection() {
+      const active = getActiveInspection();
+      if (active.sectors.length === 0) { showToast('Cierra al menos un sector antes de finalizar'); return; }
+      active.status = 'completed';
+      active.finishedAt = formatDateTimeNow();
+      await saveInspectionDB(active);
+      const finishedId = active.id;
+      state.activeId = null;
+      state.currentSector = null;
+      switchTab('history');
+      state.viewingReportId = finishedId;
+      renderHistory();
+      showToast('Inspección finalizada');
+    }
+
+    // =========================================================
+    // 5. HISTORY & SETTINGS
+    // =========================================================
+    function renderHistory() {
+      const container = document.getElementById('viewHistory');
+      if (state.viewingReportId) {
+        const insp = state.inspections.find(i => i.id === state.viewingReportId);
+        if (!insp) { state.viewingReportId = null; renderHistory(); return; }
+        const totalPhotos = (insp.entryPhotos || []).length + insp.sectors.reduce((s, x) => s + x.photos.length, 0);
+        const totalFails = insp.sectors.reduce((s, x) => s + x.items.filter(i => i.status === 'Hallazgo').length, 0);
+        const loc = `${insp.mina} · ${insp.veta} · ${insp.nivel}`;
+
+        container.innerHTML = `
+          <div style="margin-bottom:12px;"><button class="btn btn-secondary btn-sm" onclick="state.viewingReportId=null;renderHistory()">← Volver</button></div>
+          <div class="card">
+            <div class="card-title"><span>📄 ${escapeHtml(loc)}</span><span class="badge badge-ok">Finalizada</span></div>
+            <div class="muted" style="margin-bottom:12px;">
+              Inspectores: <strong>${escapeHtml((insp.inspectors || []).join(', '))}</strong><br/>
+              Ingreso: ${insp.fecha ? insp.fecha.replace('T', ' ') : ''}<br/>
+              Sectores: <strong>${insp.sectors.length}</strong> · Hallazgos: <strong>${totalFails}</strong> · Fotos: <strong>${totalPhotos}</strong>
+            </div>
+            ${insp.obs ? `<p style="font-size:0.88rem;margin:0 0 12px;"><strong>Obs. ingreso:</strong> ${escapeHtml(insp.obs)}</p>` : ''}
+            <div class="stack">
+              <button class="btn btn-primary" onclick="exportPDF('${insp.id}')">📥 Generar / Descargar Informe PDF</button>
+              <button class="btn btn-danger" onclick="removeInspection('${insp.id}')">🗑 Eliminar</button>
+            </div>
+          </div>
+
+          ${(insp.entryPhotos || []).length ? `
+            <div class="card">
+              <div class="card-title"><span>📷 Fotos de Ingreso / EPP (${insp.entryPhotos.length})</span></div>
+              <div class="photo-list">
+                ${insp.entryPhotos.map((p, idx) => `
+                  <div class="photo-card"><img src="${p.dataUrl}" /><div class="photo-body">
+                    <div class="photo-meta"><span>Ingreso #${idx+1} · ${p.time}</span></div>
+                    <div style="font-size:0.86rem;">${escapeHtml(p.comment || 'Sin comentario')}</div>
+                  </div></div>`).join('')}
+              </div>
+            </div>` : ''}
+
+          ${insp.sectors.map((s, idx) => `
+            <div class="card">
+              <div class="card-title"><span>${idx + 1}. ${escapeHtml(s.name)}</span><span class="badge">${s.closedAt || s.startedAt}</span></div>
+              ${s.items.filter(i => i.status || (i.selectedFortifications && i.selectedFortifications.length)).map(i => `
+                <div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:0.86rem;display:flex;justify-content:space-between;gap:8px;">
+                  <span>
+                    <strong style="color:var(--muted);">[${i.cat}]</strong> ${i.label}
+                    ${(i.selectedFortifications && i.selectedFortifications.length) ? `<br/><span style="color:#d8b4fe;">Tipos: ${escapeHtml(i.selectedFortifications.join(', '))}</span>` : ''}
+                    ${i.note ? `<br/><span class="muted">↳ ${escapeHtml(i.note)}</span>` : ''}
+                  </span>
+                  ${i.status ? `<span class="badge ${i.status==='OK'?'badge-ok':i.status==='Hallazgo'?'badge-danger':''}" style="height:fit-content;">${i.status}${i.status==='Hallazgo'?` (${i.severity})`:''}</span>` : ''}
+                </div>`).join('') || '<div class="muted">Sin ítems marcados.</div>'}
+              ${s.generalComment ? `<p style="margin:10px 0 0;font-size:0.88rem;"><strong>Comentario:</strong> ${escapeHtml(s.generalComment)}</p>` : ''}
+              ${s.photos.length ? `<div class="photo-list">${s.photos.map((p, pIdx) => `
+                <div class="photo-card"><img src="${p.dataUrl}" /><div class="photo-body">
+                  <div class="photo-meta"><span>Foto #${pIdx+1} · ${p.time}</span><span class="badge">${p.tag}</span></div>
+                  <div style="font-size:0.86rem;">${escapeHtml(p.comment || 'Sin comentario')}</div>
+                </div></div>`).join('')}</div>` : ''}
+            </div>`).join('')}
+        `;
+        return;
+      }
+
+      if (!state.inspections.length) {
+        container.innerHTML = `<div class="card" style="text-align:center;padding:32px 16px;"><div style="font-size:2rem;">🗂️</div><div style="font-weight:700;margin:8px 0;">Sin inspecciones guardadas</div><div class="muted">Tus recorridos en mina se guardarán aquí automáticamente, incluso sin señal.</div></div>`;
+        return;
+      }
+
+      container.innerHTML = state.inspections.map(insp => `
+        <div class="card" style="cursor:pointer;" onclick="state.viewingReportId='${insp.id}';renderHistory()">
+          <div class="card-title" style="margin-bottom:4px;"><span>${escapeHtml(insp.mina)} · ${escapeHtml(insp.veta)} · ${escapeHtml(insp.nivel)}</span><span class="badge ${insp.status==='completed'?'badge-ok':'badge-warn'}">${insp.status==='completed'?'Finalizada':'En curso'}</span></div>
+          <div class="muted">${escapeHtml((insp.inspectors || []).join(', '))} · ${insp.sectors.length} sector(es)</div>
+        </div>`).join('');
+    }
+
+    async function removeInspection(id) {
+      if (!confirm('¿Eliminar esta inspección del dispositivo?')) return;
+      await deleteInspectionDB(id);
+      state.inspections = state.inspections.filter(i => i.id !== id);
+      state.viewingReportId = null;
+      renderHistory();
+      showToast('Eliminada');
+    }
+
+    function renderSettings() {
+      const pending = state.inspections.filter(i => !i.synced).length;
+      document.getElementById('viewSettings').innerHTML = `
+        <div class="card">
+          <h2 class="card-title">Estado Offline (IndexedDB)</h2>
+          <p class="muted">Guardado local y generador PDF 100% nativos (sin dependencias externas). Listo para trabajar sin señal dentro de la mina.</p>
+          <p class="muted" style="margin-top:8px;">Inspecciones guardadas localmente: <strong>${state.inspections.length}</strong> (${pending} pendientes de nube).</p>
+        </div>
+        <div class="card">
+          <h2 class="card-title">📱 Cómo instalar en iPhone / Android</h2>
+          <ol class="muted" style="padding-left:18px;line-height:1.6;margin:0;">
+            <li>Abre esta URL en <strong>Safari</strong> (iPhone) o <strong>Chrome</strong> (Android).</li>
+            <li>En iPhone: toca <strong>Compartir → Agregar a inicio</strong>.</li>
+            <li>En Android: toca el menú <strong>⋮ → Instalar aplicación</strong>.</li>
+            <li>Ábrela una vez con señal antes de entrar a la mina para precargar el modo offline.</li>
+          </ol>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 6. PURE-JS OFFLINE PDF 1.4 GENERATOR
+    // =========================================================
+    function pdfEscape(str) {
+      const clean = String(str || '').replace(/[^\x20-\xFF]/g, ' ');
+      let out = '';
+      for (let i = 0; i < clean.length; i++) {
+        const c = clean.charCodeAt(i);
+        if (c === 40 || c === 41 || c === 92) out += '\\' + clean[i];
+        else if (c > 126) out += '\\' + c.toString(8).padStart(3, '0');
+        else out += clean[i];
+      }
+      return out;
+    }
+
+    function wrapText(text, maxChars = 88) {
+      const words = String(text || '').split(/\s+/);
+      const lines = [];
+      let line = '';
+      for (const w of words) {
+        if ((line + ' ' + w).trim().length > maxChars) {
+          if (line) lines.push(line);
+          line = w;
+        } else line = (line + ' ' + w).trim();
+      }
+      if (line) lines.push(line);
+      return lines.length ? lines : [''];
+    }
+
+    function base64ToUint8(dataUrl) {
+      const b64 = dataUrl.split(',')[1] || '';
+      const bin = atob(b64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return arr;
+    }
+
+    function buildOfflinePdfBlob(insp) {
+      const W = 595, H = 842, M = 40;
+      const pages = [];
+      let curPage = null, y = 0, imgCounter = 0;
+
+      const newPage = () => { curPage = { cmds: [], images: [] }; pages.push(curPage); y = H - 45; };
+      const ensureSpace = (needed) => { if (!curPage || y - needed < 45) newPage(); };
+      const addText = (txt, size = 10, bold = false, x = M, r = 0.08, g = 0.12, b = 0.2) => {
+        ensureSpace(size + 6);
+        curPage.cmds.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${r} ${g} ${b} rg ${x} ${y} Td (${pdfEscape(txt)}) Tj ET`);
+        y -= (size + 4.5);
+      };
+      const addRect = (x, rectY, w, h, r, g, b) => { curPage.cmds.push(`${r} ${g} ${b} rg ${x} ${rectY} ${w} ${h} re f`); };
+      const addPhoto = (photo, caption) => {
+        const boxH = 140, boxW = 190;
+        ensureSpace(boxH + 14);
+        const imgName = `Im${++imgCounter}`;
+        curPage.images.push({ name: imgName, bytes: base64ToUint8(photo.dataUrl), w: photo.width || 800, h: photo.height || 600 });
+        const imgY = y - boxH + 10;
+        curPage.cmds.push(`q ${boxW} 0 0 ${boxH} ${M} ${imgY} cm /${imgName} Do Q`);
+        let ty = y - 4;
+        for (const l of wrapText(caption, 52)) {
+          curPage.cmds.push(`BT /F1 9 Tf 0.15 0.2 0.3 rg ${M + boxW + 12} ${ty} Td (${pdfEscape(l)}) Tj ET`);
+          ty -= 13;
+        }
+        y = imgY - 14;
+      };
+
+      newPage();
+      addRect(0, H - 78, W, 78, 0.06, 0.09, 0.16);
+      curPage.cmds.push(`BT /F2 16 Tf 0.96 0.62 0.04 rg ${M} ${H - 32} Td (${pdfEscape('INFORME DE INSPECCION EN MINA - MINACHECK')}) Tj ET`);
+      curPage.cmds.push(`BT /F1 10 Tf 0.9 0.92 0.96 rg ${M} ${H - 50} Td (${pdfEscape(`Mina: ${insp.mina}  |  Veta: ${insp.veta}  |  Nivel: ${insp.nivel}`)}) Tj ET`);
+      curPage.cmds.push(`BT /F1 9.5 Tf 0.8 0.85 0.92 rg ${M} ${H - 65} Td (${pdfEscape(`Inspectores: ${(insp.inspectors || []).join(', ')}  |  Ingreso: ${(insp.fecha || '').replace('T', ' ')}`)}) Tj ET`);
+      y = H - 100;
+
+      if (insp.obs) {
+        addText('OBSERVACION GENERAL DE INGRESO:', 10, true);
+        wrapText(insp.obs, 88).forEach(l => addText(l, 9.5, false));
+        y -= 6;
+      }
+
+      if ((insp.entryPhotos || []).length) {
+        addText('FOTOS DE INGRESO / EPP:', 10.5, true);
+        insp.entryPhotos.forEach((p, idx) => addPhoto(p, `Ingreso #${idx + 1} (${p.time}) - ${p.comment || 'Sin comentario'}`));
+      }
+
+      insp.sectors.forEach((s, sIdx) => {
+        ensureSpace(40);
+        addRect(M, y - 4, W - M * 2, 18, 0.94, 0.96, 0.98);
+        curPage.cmds.push(`BT /F2 11 Tf 0.06 0.09 0.16 rg ${M + 6} ${y + 1} Td (${pdfEscape(`${sIdx + 1}. SECTOR: ${s.name}  (${s.closedAt || s.startedAt})`)}) Tj ET`);
+        y -= 22;
+
+        s.items.filter(i => i.status || (i.selectedFortifications && i.selectedFortifications.length)).forEach(item => {
+          const isFail = item.status === 'Hallazgo';
+          const statusStr = item.status ? `[${item.status}${isFail ? ' - ' + item.severity : ''}] ` : '';
+          wrapText(`[${item.cat}] ${statusStr}${item.label}`, 86).forEach(l =>
+            addText(l, 9.5, isFail, M + 4, isFail ? 0.78 : 0.1, isFail ? 0.12 : 0.16, isFail ? 0.12 : 0.24)
+          );
+          if (item.selectedFortifications && item.selectedFortifications.length) {
+            wrapText(`   Fortificaciones: ${item.selectedFortifications.join(', ')}`, 84).forEach(l => addText(l, 9, false, M + 8, 0.35, 0.18, 0.55));
+          }
+          if (item.note) wrapText(`   Detalle: ${item.note}`, 84).forEach(l => addText(l, 9, false, M + 8, 0.3, 0.35, 0.42));
+        });
+
+        if (s.generalComment) { y -= 3; wrapText(`Comentario del sector: ${s.generalComment}`, 86).forEach(l => addText(l, 9.5, false)); }
+        if (s.photos.length) { y -= 4; s.photos.forEach((p, pIdx) => addPhoto(p, `Foto #${pIdx + 1} (${p.time}) [${p.tag}] - ${p.comment || 'Sin comentario'}`)); }
+        y -= 10;
+      });
+
+      const enc = new TextEncoder();
+      const chunks = [];
+      let offset = 0;
+      const pushStr = (s) => { const b = enc.encode(s); chunks.push(b); offset += b.length; };
+      const pushBytes = (b) => { chunks.push(b); offset += b.length; };
+      const offsets = [0];
+      let objId = 1;
+      const startObj = (id) => { offsets[id] = offset; pushStr(`${id} 0 obj\n`); };
+
+      pushStr('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+      const catalogId = objId++, pagesId = objId++, fontRegId = objId++, fontBoldId = objId++;
+      const pageMeta = pages.map(p => ({ pId: objId++, cId: objId++, cmds: p.cmds, imgs: p.images.map(im => ({ ...im, id: objId++ })) }));
+
+      startObj(catalogId); pushStr(`<< /Type /Catalog /Pages ${pagesId} 0 R >>\nendobj\n`);
+      startObj(pagesId); pushStr(`<< /Type /Pages /Kids [${pageMeta.map(p => `${p.pId} 0 R`).join(' ')}] /Count ${pageMeta.length} >>\nendobj\n`);
+      startObj(fontRegId); pushStr(`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n`);
+      startObj(fontBoldId); pushStr(`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n`);
+
+      for (const pm of pageMeta) {
+        const xobjDict = pm.imgs.length ? `/XObject << ${pm.imgs.map(im => `/${im.name} ${im.id} 0 R`).join(' ')} >>` : '';
+        startObj(pm.pId);
+        pushStr(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${fontRegId} 0 R /F2 ${fontBoldId} 0 R >> ${xobjDict} >> /Contents ${pm.cId} 0 R >>\nendobj\n`);
+        const streamBytes = enc.encode(pm.cmds.join('\n'));
+        startObj(pm.cId); pushStr(`<< /Length ${streamBytes.length} >>\nstream\n`); pushBytes(streamBytes); pushStr(`\nendstream\nendobj\n`);
+        for (const im of pm.imgs) {
+          startObj(im.id);
+          pushStr(`<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.bytes.length} >>\nstream\n`);
+          pushBytes(im.bytes); pushStr(`\nendstream\nendobj\n`);
+        }
+      }
+
+      const xrefOffset = offset;
+      pushStr(`xref\n0 ${objId}\n0000000000 65535 f \n`);
+      for (let i = 1; i < objId; i++) pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+      pushStr(`trailer\n<< /Size ${objId} /Root ${catalogId} 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`);
+
+      return new Blob(chunks, { type: 'application/pdf' });
+    }
+
+    function buildPrintableHtml(insp) {
+      return `
+        <div style="border-bottom:3px solid #f59e0b;padding-bottom:10px;margin-bottom:12px;">
+          <h1>INFORME DE INSPECCIÓN EN MINA — MINACHECK</h1>
+          <div><strong>Mina:</strong> ${escapeHtml(insp.mina)} &nbsp;|&nbsp; <strong>Veta:</strong> ${escapeHtml(insp.veta)} &nbsp;|&nbsp; <strong>Nivel:</strong> ${escapeHtml(insp.nivel)}</div>
+          <div><strong>Inspectores:</strong> ${escapeHtml((insp.inspectors || []).join(', '))} &nbsp;|&nbsp; <strong>Ingreso:</strong> ${escapeHtml((insp.fecha || '').replace('T', ' '))}</div>
+          ${insp.obs ? `<div style="margin-top:6px;"><strong>Observación de ingreso:</strong> ${escapeHtml(insp.obs)}</div>` : ''}
+        </div>
+        ${(insp.entryPhotos || []).length ? `
+          <h2>Fotos de Ingreso / EPP (${insp.entryPhotos.length})</h2>
+          ${insp.entryPhotos.map((p, idx) => `<div class="pdf-photo-row"><img src="${p.dataUrl}" /><div><strong>Ingreso #${idx+1}</strong> (${p.time})<br/>${escapeHtml(p.comment || 'Sin comentario')}</div></div>`).join('')}
+        ` : ''}
+        ${insp.sectors.map((s, sIdx) => `
+          <h2>${sIdx + 1}. SECTOR: ${escapeHtml(s.name)} (${s.closedAt || s.startedAt})</h2>
+          <table>
+            <thead><tr><th>Categoría</th><th>Ítem</th><th>Estado</th><th>Detalle / Fortificaciones</th></tr></thead>
+            <tbody>
+              ${s.items.filter(i => i.status || (i.selectedFortifications && i.selectedFortifications.length)).map(i => `
+                <tr>
+                  <td>${i.cat}</td>
+                  <td>${i.label}</td>
+                  <td style="font-weight:700;color:${i.status==='Hallazgo'?'#dc2626':i.status==='OK'?'#059669':'#475569'};">${i.status || '—'}${i.status==='Hallazgo' ? ` (${i.severity})` : ''}</td>
+                  <td>${(i.selectedFortifications && i.selectedFortifications.length) ? `<strong>Tipos:</strong> ${escapeHtml(i.selectedFortifications.join(', '))}<br/>` : ''}${escapeHtml(i.note || '')}</td>
+                </tr>`).join('') || '<tr><td colspan="4">Sin ítems marcados</td></tr>'}
+            </tbody>
+          </table>
+          ${s.generalComment ? `<p><strong>Comentario del sector:</strong> ${escapeHtml(s.generalComment)}</p>` : ''}
+          ${s.photos.map((p, pIdx) => `<div class="pdf-photo-row"><img src="${p.dataUrl}" /><div><strong>Foto #${pIdx+1}</strong> (${p.time}) — <em>${p.tag}</em><br/>${escapeHtml(p.comment || 'Sin comentario')}</div></div>`).join('')}
+        `).join('')}
+      `;
+    }
+
+    function exportPDF(id) {
+      const insp = state.inspections.find(i => i.id === id);
+      if (!insp) return;
+      try {
+        if (state.lastPdfBlobUrl) URL.revokeObjectURL(state.lastPdfBlobUrl);
+        const blob = buildOfflinePdfBlob(insp);
+        const url = URL.createObjectURL(blob);
+        state.lastPdfBlobUrl = url;
+        const filename = `MinaCheck_${insp.mina.replace(/\W+/g, '_')}_${insp.nivel.replace(/\W+/g, '_')}.pdf`;
+
+        const link = document.getElementById('pdfDirectLink');
+        link.href = url;
+        link.download = filename;
+        document.getElementById('pdfSheet').innerHTML = buildPrintableHtml(insp);
+        document.getElementById('pdfModal').classList.remove('hidden');
+
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        showToast('Informe PDF generado');
+      } catch (err) {
+        console.error(err);
+        showToast('Error al generar PDF: ' + err.message);
+      }
+    }
+
+    function closePdfModal() { document.getElementById('pdfModal').classList.add('hidden'); }
+    function escapeHtml(s = '') { return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+    function escapeAttr(s = '') { return escapeHtml(s); }
+
+    function updateNetworkUI() {
+      const online = navigator.onLine;
+      document.getElementById('netPill').classList.toggle('offline', !online);
+      document.getElementById('netText').textContent = online ? 'En línea' : 'Offline (Mina)';
+    }
+
+    window.addEventListener('online', updateNetworkUI);
+    window.addEventListener('offline', updateNetworkUI);
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    (async function init() {
+      updateNetworkUI();
+      await openDB();
+      state.inspections = await getAllInspectionsDB();
+      const inProg = state.inspections.find(i => i.status === 'in_progress');
+      if (inProg) { state.activeId = inProg.id; state.currentSector = null; }
+      render();
+    })();
+  </script>
+</body>
+</html>
