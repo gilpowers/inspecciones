@@ -1,4 +1,4 @@
-const CACHE_NAME = 'minacheck-v2';
+const CACHE_NAME = 'inspecciones-v3';
 const ASSETS = [
   './',
   './index.html',
