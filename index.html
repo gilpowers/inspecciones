@@ -79,24 +79,33 @@
     }
 
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
-    .card-title { font-size: 1rem; font-weight: 700; margin: 0 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card-title { font-size: 1rem; font-weight: 700; margin: 0 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .section-subtitle {
-      font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
-      color: var(--amber); margin: 16px 0 10px; padding-bottom: 5px; border-bottom: 1px solid var(--border);
+      font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--amber); margin: 18px 0 10px; padding-bottom: 5px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
+    .section-subtitle.seg { color: #fcd34d; border-bottom-color: rgba(245, 158, 11, 0.35); }
+    .section-subtitle.ing { color: #7dd3fc; border-bottom-color: rgba(56, 189, 248, 0.35); }
+    .group-header {
+      font-size: 0.8rem; font-weight: 700; color: #e2e8f0;
+      margin: 12px 0 8px; padding: 6px 10px; border-radius: 8px;
+      background: rgba(56, 189, 248, 0.08); border-left: 3px solid var(--info);
+    }
+    .group-header.seg { background: rgba(245, 158, 11, 0.09); border-left-color: var(--amber); }
     .muted { color: var(--muted); font-size: 0.85rem; }
 
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
     input[type="text"], input[type="datetime-local"], select, textarea {
       width: 100%; background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 10px; color: var(--text); padding: 12px; font-size: 1rem; font-family: inherit; outline: none;
+      border-radius: 10px; color: var(--text); padding: 11px 12px; font-size: 0.96rem; font-family: inherit; outline: none;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--amber); box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2); }
-    textarea { min-height: 72px; resize: vertical; }
+    textarea { min-height: 68px; resize: vertical; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .type-btn { background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 11px; padding: 12px 6px; color: var(--text); font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .type-btn { background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 11px; padding: 11px 6px; color: var(--text); font-weight: 700; font-size: 0.84rem; cursor: pointer; font-family: inherit; }
     .type-btn.active { border-color: var(--amber); background: rgba(245, 158, 11, 0.16); color: #fde68a; }
 
     .chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
@@ -107,14 +116,14 @@
     }
     .chip button { background: none; border: none; color: #bae6fd; cursor: pointer; font-weight: 900; padding: 0; font-size: 1rem; line-height: 1; }
 
-    .pill-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
+    .pill-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .select-pill {
       background: var(--surface); border: 1px solid var(--border); color: var(--muted);
-      padding: 8px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      padding: 7px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; cursor: pointer; font-family: inherit;
     }
     .select-pill.active { background: rgba(168, 85, 247, 0.22); border-color: #c084fc; color: #f3e8ff; }
 
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px 16px; border-radius: 12px; border: none; font-size: 0.96rem; font-weight: 700; cursor: pointer; font-family: inherit; text-decoration: none; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 13px 16px; border-radius: 12px; border: none; font-size: 0.95rem; font-weight: 700; cursor: pointer; font-family: inherit; text-decoration: none; }
     .btn:active { transform: scale(0.98); }
     .btn-primary { background: var(--amber); color: #0b1120; }
     .btn-success { background: var(--ok); color: #042f2e; }
@@ -123,15 +132,44 @@
     .btn-sm { padding: 9px 13px; font-size: 0.84rem; width: auto; white-space: nowrap; }
 
     .check-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
-    .check-item-header { font-size: 0.92rem; font-weight: 600; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .cat-tag { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; background: rgba(56, 189, 248, 0.15); color: #7dd3fc; white-space: nowrap; }
+    .check-item-header { font-size: 0.88rem; line-height: 1.38; margin-bottom: 9px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .q-num {
+      display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px;
+      border-radius: 6px; font-size: 0.72rem; font-weight: 800; background: rgba(148, 163, 184, 0.16); color: #e2e8f0; flex-shrink: 0; margin-top: 1px;
+    }
+    .q-text { flex: 1; }
+    .q-title { font-weight: 700; color: #f8fafc; }
+    .q-body { color: #cbd5e1; font-weight: 400; }
+    .cat-tag { font-size: 0.64rem; font-weight: 800; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; background: rgba(56, 189, 248, 0.15); color: #7dd3fc; white-space: nowrap; flex-shrink: 0; }
     .cat-tag.seg { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
-    .cat-tag.geo { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; }
+
     .tri-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .tri-btn { padding: 10px 6px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-weight: 700; font-size: 0.84rem; cursor: pointer; }
-    .tri-btn.ok.active { background: rgba(16, 185, 129, 0.22); border-color: var(--ok); color: #6ee7b7; }
-    .tri-btn.fail.active { background: rgba(239, 68, 68, 0.22); border-color: var(--danger); color: #fca5a5; }
+    .tri-btn { padding: 9px 6px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-weight: 700; font-size: 0.85rem; cursor: pointer; font-family: inherit; }
+    .tri-btn.si.active { background: rgba(16, 185, 129, 0.22); border-color: var(--ok); color: #6ee7b7; }
+    .tri-btn.no.active { background: rgba(239, 68, 68, 0.22); border-color: var(--danger); color: #fca5a5; }
     .tri-btn.na.active { background: rgba(148, 163, 184, 0.2); border-color: #94a3b8; color: #e2e8f0; }
+
+    .item-actions { display: flex; gap: 7px; margin-top: 8px; flex-wrap: wrap; }
+    .mini-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      cursor: pointer; font-family: inherit;
+    }
+    .mini-btn.has-data { border-color: rgba(56, 189, 248, 0.5); color: #bae6fd; background: rgba(56, 189, 248, 0.1); }
+    .mini-btn:active { transform: scale(0.97); }
+
+    .item-comment-wrap { margin-top: 8px; }
+    .item-comment-wrap textarea { min-height: 54px; font-size: 0.88rem; padding: 9px 10px; background: var(--surface); }
+
+    .thumb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px; }
+    .thumb-card { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: #000; aspect-ratio: 4/3; }
+    .thumb-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-del {
+      position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(15, 23, 42, 0.85); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.6);
+      font-size: 0.85rem; font-weight: 900; line-height: 1; display: grid; place-items: center; cursor: pointer; padding: 0;
+    }
 
     .photo-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
     .photo-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
@@ -139,11 +177,14 @@
     .photo-body { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
     .photo-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted); }
 
-    .sector-chip { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(148, 163, 184, 0.16); color: var(--text); }
+    .sector-chip { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(148, 163, 184, 0.16); color: var(--text); white-space: nowrap; }
     .badge-ok { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
     .badge-warn { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
+    .badge-info { background: rgba(56, 189, 248, 0.2); color: #bae6fd; }
     .badge-danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+
+    .nivel-row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; }
 
     .bottom-nav {
       position: fixed;
@@ -156,12 +197,13 @@
       grid-template-columns: repeat(3, 1fr);
       padding: 8px 8px calc(8px + var(--safe-bottom));
     }
-    .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.74rem; font-weight: 700; cursor: pointer; padding: 4px; }
+    .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.74rem; font-weight: 700; cursor: pointer; padding: 4px; font-family: inherit; }
     .nav-btn.active { color: var(--amber); }
     .nav-icon { font-size: 1.25rem; line-height: 1; }
     .hidden { display: none !important; }
     .stack { display: flex; flex-direction: column; gap: 10px; }
     .row { display: flex; gap: 8px; align-items: center; }
+    .row select { min-width: 0; flex: 1; font-size: 0.9rem; padding: 11px 8px; }
 
     .toast {
       position: fixed;
@@ -192,6 +234,14 @@
       width: 100%;
       margin: 0 auto 10px;
     }
+    .pdf-modal-bar .row {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pdf-modal-bar .btn-sm {
+      padding: 8px 10px;
+      font-size: 0.79rem;
+    }
     .pdf-sheet {
       flex: 1;
       overflow-y: auto;
@@ -207,11 +257,15 @@
     }
     .pdf-sheet h1 { margin: 0 0 6px; font-size: 18px; color: #0f172a; }
     .pdf-sheet h2 { margin: 16px 0 6px; font-size: 14px; background: #f1f5f9; padding: 6px 10px; border-left: 4px solid #f59e0b; }
-    .pdf-sheet table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 12px; }
-    .pdf-sheet th, .pdf-sheet td { border: 1px solid #cbd5e1; padding: 5px 8px; text-align: left; }
+    .pdf-sheet table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 11.5px; }
+    .pdf-sheet th, .pdf-sheet td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; vertical-align: top; }
     .pdf-sheet th { background: #f8fafc; }
-    .pdf-photo-row { display: flex; gap: 12px; margin: 8px 0; align-items: flex-start; border: 1px solid #e2e8f0; padding: 8px; border-radius: 6px; }
+    .pdf-photo-row { display: flex; gap: 12px; margin: 8px 0; align-items: flex-start; border: 1px solid #e2e8f0; padding: 8px; border-radius: 6px; page-break-inside: avoid; }
     .pdf-photo-row img { width: 140px; height: 105px; object-fit: cover; border-radius: 4px; flex-shrink: 0; }
+    .pdf-thumbs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .pdf-thumbs img { width: 110px; height: 82px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1; }
+    .pdf-sigs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; margin-top: 28px; padding-top: 10px; page-break-inside: avoid; }
+    .pdf-sig-box { border-top: 1px solid #334155; padding-top: 6px; font-size: 11.5px; text-align: center; }
 
     @media print {
       body * { visibility: hidden; }
@@ -239,6 +293,9 @@
 
   <div id="toast" class="toast"></div>
 
+  <!-- Hidden shared photo input for per-question photos -->
+  <input id="itemPhotoInput" type="file" accept="image/*" capture="environment" multiple class="hidden" onchange="handleItemPhotoUpload(event)" />
+
   <main>
     <section id="viewInspect"></section>
     <section id="viewHistory" class="hidden"></section>
@@ -253,7 +310,7 @@
       <span class="nav-icon">🗂️</span><span>Historial</span>
     </button>
     <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">
-      <span class="nav-icon">☁️</span><span>Offline / Nube</span>
+      <span class="nav-icon">☁️</span><span>Offline</span>
     </button>
   </nav>
 
@@ -272,48 +329,1133 @@
 
   <script>
     // =========================================================
-    // 1. CATALOGS (Listos para poblar desde tus tablas CSV)
+    // 1. CATALOGS (Generados desde lista_personas.csv y resumen_modelos_vetas_niveles.csv)
     // =========================================================
     const CATALOGS = {
-      minas: ['Mina Norte', 'Mina Sur', 'Mina Central', 'Mina Este', 'Mina Oeste'],
-      vetas: ['Veta Principal', 'Veta Esperanza', 'Veta San José', 'Veta Contacto', 'Veta Sur'],
-      inspectores: [
-        'Carlos Rojas (Geomecánica)',
-        'María González (Prevención)',
-        'Juan Pérez (Operaciones)',
-        'Andrea Silva (Geología)',
-        'Pedro Muñoz (Jefe de Turno)'
+      "minas": [
+            "Alhué Core",
+            "Fantasma",
+            "Maqui",
+            "Marisol",
+            "Mina Este",
+            "Pataguas",
+            "Peumo",
+            "Tribuna"
       ],
-      fortificaciones: [
-        'Pernos helicoidales',
-        'Pernos Split Set',
-        'Malla bizcocho / electrosoldada',
-        'Shotcrete',
-        'Marcos metálicos',
-        'Cables de acero',
-        'Sin fortificación'
+      "modelos": {
+            "Alhué Core": {
+                  "BER": [
+                        "760",
+                        "780",
+                        "795",
+                        "810",
+                        "830",
+                        "840",
+                        "870",
+                        "900",
+                        "920",
+                        "940",
+                        "955",
+                        "960",
+                        "975",
+                        "990",
+                        "1000",
+                        "1020",
+                        "1040",
+                        "1060",
+                        "1080",
+                        "1090",
+                        "1100",
+                        "1105",
+                        "1125",
+                        "1145",
+                        "1165"
+                  ],
+                  "BERC": [
+                        "955",
+                        "960",
+                        "975",
+                        "990",
+                        "1000"
+                  ],
+                  "BERE": [
+                        "870",
+                        "900",
+                        "920"
+                  ],
+                  "BERS": [
+                        "1020",
+                        "1040",
+                        "1058",
+                        "1060",
+                        "1080",
+                        "1090",
+                        "1100",
+                        "1105",
+                        "1145"
+                  ],
+                  "BERW": [
+                        "840",
+                        "870",
+                        "940",
+                        "955",
+                        "960",
+                        "975",
+                        "990",
+                        "1060"
+                  ],
+                  "HMTZ": [
+                        "1080",
+                        "1090",
+                        "1100",
+                        "1105",
+                        "1125"
+                  ],
+                  "LPN": [
+                        "870",
+                        "900",
+                        "920",
+                        "924",
+                        "934",
+                        "940",
+                        "944",
+                        "954",
+                        "955",
+                        "960",
+                        "1000",
+                        "1016",
+                        "1020",
+                        "1026",
+                        "1036",
+                        "1040",
+                        "1060",
+                        "1080"
+                  ],
+                  "LPN4": [
+                        "1020"
+                  ],
+                  "LPS": [
+                        "940",
+                        "955",
+                        "960",
+                        "975",
+                        "990",
+                        "1020",
+                        "1040"
+                  ],
+                  "LPS3": [
+                        "975"
+                  ],
+                  "MAL": [
+                        "1040",
+                        "1060",
+                        "1080",
+                        "1090",
+                        "1100",
+                        "1105",
+                        "1125",
+                        "1145",
+                        "1165"
+                  ],
+                  "MIL": [
+                        "780",
+                        "830",
+                        "840",
+                        "870",
+                        "880",
+                        "885",
+                        "900",
+                        "920",
+                        "940",
+                        "955",
+                        "960",
+                        "1020"
+                  ],
+                  "PRATS": [
+                        "810",
+                        "870",
+                        "940",
+                        "955",
+                        "960",
+                        "975"
+                  ],
+                  "PVOC": [
+                        "870",
+                        "1100",
+                        "1105",
+                        "1165"
+                  ],
+                  "PVON": [
+                        "920",
+                        "940"
+                  ],
+                  "RAF2": [
+                        "940",
+                        "955",
+                        "960",
+                        "1000",
+                        "1060",
+                        "1080",
+                        "1090",
+                        "1100",
+                        "1105",
+                        "1125",
+                        "1145",
+                        "1165",
+                        "1185"
+                  ],
+                  "SBER": [
+                        "955",
+                        "960"
+                  ],
+                  "SMAL": [
+                        "1090",
+                        "1100",
+                        "1105"
+                  ],
+                  "SMIL": [
+                        "780",
+                        "795",
+                        "830",
+                        "840",
+                        "920",
+                        "940"
+                  ],
+                  "SPRAT": [
+                        "830",
+                        "840",
+                        "870",
+                        "954"
+                  ],
+                  "SPRAT8": [
+                        "900"
+                  ],
+                  "SRAF2": [
+                        "955",
+                        "960",
+                        "975"
+                  ]
+            },
+            "Fantasma": {
+                  "FAN": [
+                        "960",
+                        "975",
+                        "990",
+                        "1000",
+                        "1003",
+                        "1090",
+                        "1100",
+                        "1105",
+                        "1125",
+                        "1145",
+                        "1165",
+                        "1185"
+                  ],
+                  "LAU": [
+                        "900",
+                        "920",
+                        "940",
+                        "955",
+                        "960",
+                        "968",
+                        "975",
+                        "979"
+                  ]
+            },
+            "Maqui": {
+                  "AURO": [
+                        "1060"
+                  ],
+                  "HELE": [
+                        "1040",
+                        "1060"
+                  ],
+                  "LPAT": [
+                        "610",
+                        "620",
+                        "650",
+                        "670",
+                        "690",
+                        "700",
+                        "720",
+                        "740",
+                        "760",
+                        "780",
+                        "795",
+                        "810",
+                        "830",
+                        "840"
+                  ],
+                  "MAQC2": [
+                        "755",
+                        "760",
+                        "780",
+                        "1020"
+                  ],
+                  "MAQN": [
+                        "780",
+                        "795",
+                        "810",
+                        "830",
+                        "840",
+                        "854",
+                        "866",
+                        "870",
+                        "880",
+                        "894",
+                        "900",
+                        "908",
+                        "955",
+                        "960",
+                        "975",
+                        "990",
+                        "1000",
+                        "1020",
+                        "1040"
+                  ],
+                  "MILA": [
+                        "610",
+                        "616",
+                        "620",
+                        "628",
+                        "650",
+                        "661",
+                        "662",
+                        "670",
+                        "674",
+                        "690",
+                        "700",
+                        "720",
+                        "740",
+                        "760",
+                        "780",
+                        "795",
+                        "810",
+                        "830",
+                        "840",
+                        "870",
+                        "900",
+                        "920",
+                        "940",
+                        "955",
+                        "960",
+                        "975",
+                        "990",
+                        "1000",
+                        "1020",
+                        "1040",
+                        "1060",
+                        "1080",
+                        "1090",
+                        "1100",
+                        "1105",
+                        "1125"
+                  ],
+                  "SMAQ3": [
+                        "830",
+                        "840"
+                  ],
+                  "SMAQ3N": [
+                        "740",
+                        "780",
+                        "795"
+                  ],
+                  "SVAL1": [
+                        "955",
+                        "960",
+                        "975",
+                        "1060"
+                  ],
+                  "SVAL6": [
+                        "1020"
+                  ],
+                  "VAL": [
+                        "990",
+                        "1000"
+                  ]
+            },
+            "Marisol": {
+                  "LOR": [
+                        "560",
+                        "580",
+                        "590",
+                        "610",
+                        "620",
+                        "650",
+                        "670",
+                        "690",
+                        "700",
+                        "720",
+                        "740",
+                        "760"
+                  ],
+                  "MAR": [
+                        "540",
+                        "560",
+                        "580",
+                        "590",
+                        "610",
+                        "620",
+                        "650",
+                        "670",
+                        "690",
+                        "700",
+                        "720",
+                        "740",
+                        "760",
+                        "780",
+                        "795",
+                        "810",
+                        "830",
+                        "840",
+                        "870",
+                        "900",
+                        "920",
+                        "940",
+                        "955",
+                        "960"
+                  ],
+                  "PEQ": [
+                        "610",
+                        "620",
+                        "650",
+                        "670",
+                        "683",
+                        "690",
+                        "700"
+                  ]
+            },
+            "Mina Este": {
+                  "AURO": [
+                        "1060"
+                  ],
+                  "ESTRELLA": [
+                        "830",
+                        "838",
+                        "840",
+                        "862",
+                        "870"
+                  ],
+                  "HGO": [
+                        "870",
+                        "955",
+                        "960",
+                        "974",
+                        "983",
+                        "1000",
+                        "1010",
+                        "1020"
+                  ],
+                  "LISI": [
+                        "740",
+                        "752"
+                  ],
+                  "PVOS": [
+                        "830",
+                        "840",
+                        "841",
+                        "851"
+                  ],
+                  "RKY": [
+                        "1020",
+                        "1040"
+                  ],
+                  "SCIR4": [
+                        "861",
+                        "869"
+                  ],
+                  "SMAN": [
+                        "830",
+                        "831",
+                        "840",
+                        "842"
+                  ],
+                  "SMRAF": [],
+                  "SPVOS": [
+                        "841",
+                        "851",
+                        "1000"
+                  ],
+                  "SRAF": [
+                        "920",
+                        "940",
+                        "948",
+                        "955"
+                  ],
+                  "SVCI": [
+                        "891",
+                        "900",
+                        "903",
+                        "913",
+                        "920"
+                  ],
+                  "VCI": [
+                        "830",
+                        "840"
+                  ],
+                  "VCS": [
+                        "740",
+                        "760"
+                  ],
+                  "VCS2": [
+                        "740",
+                        "760",
+                        "780",
+                        "795",
+                        "810",
+                        "830",
+                        "840",
+                        "869",
+                        "870",
+                        "881",
+                        "900",
+                        "920",
+                        "940",
+                        "955",
+                        "960",
+                        "975",
+                        "990",
+                        "1000",
+                        "1020",
+                        "1040"
+                  ]
+            },
+            "Pataguas": {
+                  "CUC": [
+                        "760",
+                        "780",
+                        "795",
+                        "810",
+                        "830",
+                        "840"
+                  ],
+                  "DALEX": [
+                        "700",
+                        "720",
+                        "740",
+                        "760",
+                        "780",
+                        "795",
+                        "810",
+                        "830",
+                        "840"
+                  ],
+                  "DLE": [
+                        "650",
+                        "670",
+                        "690",
+                        "700",
+                        "716",
+                        "720",
+                        "740",
+                        "760",
+                        "780",
+                        "795",
+                        "810",
+                        "830",
+                        "840",
+                        "870",
+                        "900",
+                        "920",
+                        "940",
+                        "955",
+                        "960",
+                        "975",
+                        "990",
+                        "1000",
+                        "1020",
+                        "1040",
+                        "1060",
+                        "1080"
+                  ],
+                  "LPAN": [
+                        "708",
+                        "780",
+                        "795",
+                        "810",
+                        "830"
+                  ],
+                  "SDLE": [
+                        "1020",
+                        "1040"
+                  ],
+                  "SLPA": [
+                        "690",
+                        "692",
+                        "700",
+                        "708",
+                        "740",
+                        "760",
+                        "780",
+                        "790",
+                        "795",
+                        "800",
+                        "810",
+                        "870",
+                        "920",
+                        "975",
+                        "990",
+                        "1000",
+                        "1020",
+                        "1040"
+                  ]
+            },
+            "Peumo": {
+                  "CEN1": [
+                        "1000"
+                  ],
+                  "CEN2": [
+                        "900",
+                        "920",
+                        "940",
+                        "990",
+                        "1000"
+                  ],
+                  "CENS": [
+                        "983",
+                        "990",
+                        "993",
+                        "999",
+                        "1000"
+                  ],
+                  "CIP": [
+                        "900",
+                        "920",
+                        "955",
+                        "957",
+                        "960",
+                        "967",
+                        "975"
+                  ],
+                  "DOM": [
+                        "920",
+                        "940",
+                        "955",
+                        "960",
+                        "975",
+                        "1020"
+                  ],
+                  "FER": [
+                        "1040"
+                  ],
+                  "FHALL": [
+                        "810",
+                        "830",
+                        "888",
+                        "900",
+                        "955",
+                        "957",
+                        "960",
+                        "967",
+                        "974",
+                        "975",
+                        "987",
+                        "990"
+                  ],
+                  "GAS": [
+                        "920",
+                        "940"
+                  ],
+                  "HALL": [
+                        "1040",
+                        "1048",
+                        "1060"
+                  ],
+                  "HALL1": [
+                        "1040",
+                        "1060",
+                        "1080",
+                        "1090",
+                        "1100",
+                        "1105",
+                        "1125",
+                        "1145",
+                        "1165",
+                        "1185"
+                  ],
+                  "HALL9": [
+                        "1100",
+                        "1105",
+                        "1125"
+                  ],
+                  "LOB": [
+                        "900",
+                        "920",
+                        "940",
+                        "955",
+                        "960",
+                        "975"
+                  ],
+                  "LPOL": [
+                        "760",
+                        "780",
+                        "795",
+                        "810",
+                        "830",
+                        "840",
+                        "870",
+                        "900",
+                        "920",
+                        "940",
+                        "955",
+                        "960",
+                        "975",
+                        "990",
+                        "1000",
+                        "1020",
+                        "1040",
+                        "1060",
+                        "1080",
+                        "1090",
+                        "1100",
+                        "1105",
+                        "1125",
+                        "1145",
+                        "1165",
+                        "1185",
+                        "1200"
+                  ],
+                  "MEG": [
+                        "900"
+                  ],
+                  "PEU": [
+                        "900",
+                        "920",
+                        "940",
+                        "990",
+                        "1125",
+                        "1145"
+                  ],
+                  "PEUS": [
+                        "900"
+                  ],
+                  "POL1": [
+                        "900",
+                        "940",
+                        "990",
+                        "1000"
+                  ],
+                  "POL3": [
+                        "780",
+                        "795",
+                        "810"
+                  ],
+                  "SCENS": [
+                        "920"
+                  ],
+                  "SESP3": [
+                        "900",
+                        "955",
+                        "960"
+                  ],
+                  "SPEU": [
+                        "920",
+                        "934",
+                        "940",
+                        "950",
+                        "955",
+                        "960"
+                  ],
+                  "TEA": [
+                        "955",
+                        "960",
+                        "975"
+                  ]
+            },
+            "Tribuna": {
+                  "AFRIA": [
+                        "830",
+                        "840",
+                        "870",
+                        "900"
+                  ],
+                  "LOBN": [
+                        "900",
+                        "940",
+                        "955",
+                        "960"
+                  ],
+                  "PORT": [
+                        "955",
+                        "960",
+                        "975"
+                  ],
+                  "RUBI": [
+                        "760",
+                        "870",
+                        "975",
+                        "990",
+                        "1020",
+                        "1040"
+                  ],
+                  "SOR": [
+                        "840",
+                        "870",
+                        "871",
+                        "881",
+                        "898",
+                        "900"
+                  ],
+                  "SSOR3": [
+                        "900",
+                        "920",
+                        "940"
+                  ],
+                  "SVIC": [
+                        "870"
+                  ],
+                  "TRIB": [
+                        "780",
+                        "830",
+                        "840",
+                        "1020",
+                        "1040"
+                  ],
+                  "TRIBUNA": [
+                        "938",
+                        "940",
+                        "955",
+                        "960"
+                  ],
+                  "VIC": [
+                        "810",
+                        "830",
+                        "840",
+                        "870",
+                        "898",
+                        "900",
+                        "920",
+                        "940",
+                        "955",
+                        "960",
+                        "975",
+                        "990"
+                  ]
+            }
+      },
+      "inspectores": [
+            "Felipe Moreno Vergara (MP)",
+            "Diego Ramirez Montero (MP)",
+            "Alvaro Peña Gonzalez (MP)",
+            "Christian Cepeda Hidalgo (LP)",
+            "Gerardo Valenzuela Guajardo (LP)"
+      ],
+      "fortificaciones": [
+            "Pernos Split Set",
+            "Pernos helicoidales",
+            "Malla bizcocho / electrosoldada",
+            "Shotcrete",
+            "Marcos metálicos",
+            "Cables de acero",
+            "Sin fortificación"
       ]
-    };
+};
 
-    const SECTOR_TEMPLATES = {
-      habilitacion: [
-        { id: 'hab_marina', cat: 'Habilitación', label: 'Marina (extracción / despeje)' },
-        { id: 'hab_serv',   cat: 'Habilitación', label: 'Servicios (aire, agua industrial, energía)' },
-        { id: 'hab_agua',   cat: 'Habilitación', label: 'Agua (infiltraciones / drenaje)' },
-        { id: 'hab_barro',  cat: 'Habilitación', label: 'Barro / estado de piso y carpeta' }
-      ],
-      geomecanica: [
-        { id: 'geo_cal',    cat: 'Geomecánica',  label: 'Calidad geomecánica del macizo' },
-        { id: 'geo_marcas', cat: 'Geomecánica',  label: 'Marcas geológicas / trazado' },
-        { id: 'geo_fort',   cat: 'Geomecánica',  label: 'Fortificaciones instaladas', isFortification: true }
-      ],
-      seguridad: [
-        { id: 'seg_epp',    cat: 'Seguridad',    label: 'Uso correcto de EPP completo y autorrescatador' },
-        { id: 'seg_sen',    cat: 'Seguridad',    label: 'Señalización, segregación y loros' },
-        { id: 'seg_gas',    cat: 'Seguridad',    label: 'Monitoreo de gases (O₂, CO, NO₂, explosividad)' },
-        { id: 'seg_ref',    cat: 'Seguridad',    label: 'Refugios mineros y vías de evacuación despejadas' },
-        { id: 'seg_loto',   cat: 'Seguridad',    label: 'Bloqueo y etiquetado (LOTO) / Orden y aseo' }
-      ]
+    // Instrumento 1, Sección A (una sola vez al ingreso)
+    const ENTRY_SEGURIDAD_TEMPLATE = [
+      {
+            "id": "seg_a_1",
+            "num": 1,
+            "cat": "Seguridad",
+            "group": "A. Autoverificación Personal del Inspector",
+            "title": "Análisis previo (PEACE)",
+            "label": "¿Realicé mi PEACE y evalué los riesgos del entorno antes de ingresar al sector sin trabajos?"
+      },
+      {
+            "id": "seg_a_2",
+            "num": 2,
+            "cat": "Seguridad",
+            "group": "A. Autoverificación Personal del Inspector",
+            "title": "Pre-uso y porte de EPP",
+            "label": "¿Ejecuté la inspección pre-uso de mis EPP (casco, protector auditivo, lentes con cordón, guantes, botas/zapatos y respirador medio rostro con filtros P100 o mixtos) sin detectar anormalidades de criticidad N° 3?"
+      },
+      {
+            "id": "seg_a_3",
+            "num": 3,
+            "cat": "Seguridad",
+            "group": "A. Autoverificación Personal del Inspector",
+            "title": "Detector de gases portátil",
+            "label": "¿Porto mi detector/chequeador de gases portátil operativo, limpio, con batería y calibración vigente, y sé interpretar sus mediciones?"
+      },
+      {
+            "id": "seg_a_4",
+            "num": 4,
+            "cat": "Seguridad",
+            "group": "A. Autoverificación Personal del Inspector",
+            "title": "Equipos de emergencia y comunicación",
+            "label": "¿Llevo lámpara minera con sistema deep-link, autorrescatador, radio de comunicación en frecuencia requerida y guía de evacuación actualizada?"
+      },
+      {
+            "id": "seg_a_5",
+            "num": 5,
+            "cat": "Seguridad",
+            "group": "A. Autoverificación Personal del Inspector",
+            "title": "Vehículo (si accedo en móvil)",
+            "label": "¿Verifiqué el check list del vehículo (frenos, dirección, neumáticos, pértiga, luces direccionales verde/roja, cinturones de tres puntas y cabina libre de elementos sueltos)?"
+      }
+];
+
+    // Instrumento 1, Sección B (en bucle por nivel/sector)
+    const SECTOR_SEGURIDAD_TEMPLATE = [
+      {
+            "id": "seg_b_6",
+            "num": 6,
+            "cat": "Seguridad",
+            "group": "B. Condiciones de Seguridad del Sector",
+            "title": "Segregación y autorización de ingreso",
+            "label": "¿El sector cuenta con señalética de restricción (cenefas, carteles, conos o loro NO PASAR) y dispongo de autorización del responsable del área para ingresar?"
+      },
+      {
+            "id": "seg_b_7",
+            "num": 7,
+            "cat": "Seguridad",
+            "group": "B. Condiciones de Seguridad del Sector",
+            "title": "Señal de comunicación",
+            "label": "¿El sector cuenta con señal radial y señal de sistema deep-link operativas?"
+      },
+      {
+            "id": "seg_b_8",
+            "num": 8,
+            "cat": "Seguridad",
+            "group": "B. Condiciones de Seguridad del Sector",
+            "title": "Ventilación del sector",
+            "label": "¿La ventilación (natural o forzada) está operativa y las mangas de ventilación se encuentran en buen estado (manga puntera dentro del estándar de 30 m si aplica)?"
+      },
+      {
+            "id": "seg_b_9",
+            "num": 9,
+            "cat": "Seguridad",
+            "group": "B. Condiciones de Seguridad del Sector",
+            "title": "Medición de gases y ausencia de humo",
+            "label": "¿Las mediciones de gases (CO, NO2, O2) están dentro de los límites permisibles y el ambiente está libre de humo? (Ante humo o síntomas como debilidad o dolor de cabeza, evacuar de inmediato)."
+      },
+      {
+            "id": "seg_b_10",
+            "num": 10,
+            "cat": "Seguridad",
+            "group": "B. Condiciones de Seguridad del Sector",
+            "title": "Estado de fortificación del sector",
+            "label": "¿El sector cumple con la Nota de Fortificación vigente (sin daños evidentes en pernos, malla o shotcrete)?"
+      },
+      {
+            "id": "seg_b_11",
+            "num": 11,
+            "cat": "Seguridad",
+            "group": "B. Condiciones de Seguridad del Sector",
+            "title": "Condición de techo y cajas",
+            "label": "¿El sector se encuentra libre de planchones o cuñas sueltas, goteos, crujimientos y/o poping?"
+      },
+      {
+            "id": "seg_b_12",
+            "num": 12,
+            "cat": "Seguridad",
+            "group": "B. Condiciones de Seguridad del Sector",
+            "title": "Accesos, pisos e iluminación",
+            "label": "¿Los accesos están en buenas condiciones, con pisos parejos, orden y aseo suficientes para transitar e iluminación adecuada?"
+      },
+      {
+            "id": "seg_b_13",
+            "num": 13,
+            "cat": "Seguridad",
+            "group": "B. Condiciones de Seguridad del Sector",
+            "title": "Caída a distinto nivel (caserones/chimeneas)",
+            "label": "¿Las aberturas, vanos, caserones o chimeneas de traspaso cuentan con señalética de caída a distinto nivel, loro NO PASAR y barreras duras, pilotes de contención o tope/pretil estándar?"
+      },
+      {
+            "id": "seg_b_14",
+            "num": 14,
+            "cat": "Seguridad",
+            "group": "B. Condiciones de Seguridad del Sector",
+            "title": "Línea de vida e iluminación en vanos",
+            "label": "¿Existe visibilidad/iluminación óptima y línea de vida con anclajes en buen estado en caso de requerir acercamiento?"
+      },
+      {
+            "id": "seg_b_15",
+            "num": 15,
+            "cat": "Seguridad",
+            "group": "B. Condiciones de Seguridad del Sector",
+            "title": "Energías, explosivos y sustancias peligrosas",
+            "label": "¿El sector está libre de energías presentes sin bloqueo (eléctrica/partes móviles), explosivos abandonados o exudados, cercanía (< 30 m) a tronadura y fugas/envases sin rotular?"
+      },
+      {
+            "id": "seg_b_16",
+            "num": 16,
+            "cat": "Seguridad",
+            "group": "B. Condiciones de Seguridad del Sector",
+            "title": "Refugio minero cercano (si aplica)",
+            "label": "¿El refugio de la ruta cuenta con acceso iluminado en verde, señalética, puerta despejada (mínimo 1,2 m en lado de apertura) y condición operativa sin alertas de clausura?"
+      }
+];
+
+    // Instrumento 2, Secciones A-E (en bucle por nivel/sector)
+    const SECTOR_INGENIERIA_TEMPLATE = [
+      {
+            "id": "ing_1",
+            "num": 1,
+            "cat": "Ingeniería",
+            "group": "A. Fortificación y Condición Física",
+            "title": "Fortificación existente",
+            "label": "¿Cuenta el sector con fortificación instalada (Pernos Split Set, Pernos Helicoidales, Malla, Shotcrete) y en condición estructural evaluable? (Indicar tipo y peor estado en detalle).",
+            "isFortification": true
+      },
+      {
+            "id": "ing_2",
+            "num": 2,
+            "cat": "Ingeniería",
+            "group": "A. Fortificación y Condición Física",
+            "title": "Reposición de fortificación",
+            "label": "¿Se requiere reponer fortificación en el sector? (En caso afirmativo, especificar exactamente cuántos metros se requieren)."
+      },
+      {
+            "id": "ing_3",
+            "num": 3,
+            "cat": "Ingeniería",
+            "group": "A. Fortificación y Condición Física",
+            "title": "Acuñadura y desquinche",
+            "label": "¿El sector requiere trabajos de acuñadura o desquinche para habilitar el tránsito seguro y la operación?"
+      },
+      {
+            "id": "ing_4",
+            "num": 4,
+            "cat": "Ingeniería",
+            "group": "A. Fortificación y Condición Física",
+            "title": "Limpieza y manejo de materiales",
+            "label": "¿Se requiere limpieza del sector o manejo de materiales (retiro de marina, derrumbes o acopios) para despejar la labor?"
+      },
+      {
+            "id": "ing_5",
+            "num": 5,
+            "cat": "Ingeniería",
+            "group": "A. Fortificación y Condición Física",
+            "title": "Dimensiones y perfil esquemático",
+            "label": "¿Las dimensiones y el perfil esquemático de la labor cumplen con el diseño requerido para la operación?"
+      },
+      {
+            "id": "ing_6",
+            "num": 6,
+            "cat": "Ingeniería",
+            "group": "A. Fortificación y Condición Física",
+            "title": "Cavidades, estructuras y drenaje",
+            "label": "¿Existen cavidades abiertas, condiciones desfavorables (estructuras, derrumbes) o necesidad de drenaje / evacuación de agua?"
+      },
+      {
+            "id": "ing_7",
+            "num": 7,
+            "cat": "Ingeniería",
+            "group": "B. Servicios e Infraestructura Requerida",
+            "title": "Estado de líneas existentes",
+            "label": "¿Se verificó la condición y cercanía a aperturas/tronaduras de las líneas de Agua, Aire, Ventilación, Energía, Drenaje, Obras Civiles y Tiros de Servicios?"
+      },
+      {
+            "id": "ing_8",
+            "num": 8,
+            "cat": "Ingeniería",
+            "group": "B. Servicios e Infraestructura Requerida",
+            "title": "Habilitación de servicios / infraestructura",
+            "label": "¿El sector requiere revisión de servicios existentes o instalación de nueva infraestructura (incluyendo manga puntera a estándar de 30 m)?"
+      },
+      {
+            "id": "ing_9",
+            "num": 9,
+            "cat": "Ingeniería",
+            "group": "C. Geomecánica y Estabilidad Estructural",
+            "title": "Revisión de pilares y losas",
+            "label": "¿Se realizó la revisión de pilares y losas (incluyendo los generados por la secuencia minera o afectados por relleno y estructuras)?"
+      },
+      {
+            "id": "ing_10",
+            "num": 10,
+            "cat": "Ingeniería",
+            "group": "C. Geomecánica y Estabilidad Estructural",
+            "title": "Condición geométrico-estructural",
+            "label": "¿Existen estructuras desfavorables (filón, fallas, diques) o concentración de esfuerzos que afecten la habilitación del sector?"
+      },
+      {
+            "id": "ing_11",
+            "num": 11,
+            "cat": "Ingeniería",
+            "group": "C. Geomecánica y Estabilidad Estructural",
+            "title": "Alertas y estudios geomecánicos",
+            "label": "¿Existen alertas de construcción o alertas estructurales activas, o el sector requiere habilitación necesaria, estudio geomecánico o monitoreos?"
+      },
+      {
+            "id": "ing_12",
+            "num": 12,
+            "cat": "Ingeniería",
+            "group": "D. Planificación, Constructibilidad y Explotación",
+            "title": "Accesibilidad y cavidad",
+            "label": "¿La cavidad se encuentra estimada o desactualizada para definir accesibilidad y explotación?"
+      },
+      {
+            "id": "ing_13",
+            "num": 13,
+            "cat": "Ingeniería",
+            "group": "D. Planificación, Constructibilidad y Explotación",
+            "title": "Pendiente y KPI de avance",
+            "label": "¿La pendiente del drift cumple con ser <= 10% y las condiciones permiten cumplir el KPI de avance (m/día)?"
+      },
+      {
+            "id": "ing_14",
+            "num": 14,
+            "cat": "Ingeniería",
+            "group": "D. Planificación, Constructibilidad y Explotación",
+            "title": "Estocadas y traspasos",
+            "label": "¿Las estocadas cuentan con al menos 8 m efectivos y los traspasos tienen longitud y ruta definida (no identificables si marca No)?"
+      },
+      {
+            "id": "ing_15",
+            "num": 15,
+            "cat": "Ingeniería",
+            "group": "D. Planificación, Constructibilidad y Explotación",
+            "title": "Estado de relleno y secuencia",
+            "label": "¿Está actualizado el relleno (superior, inferior, en recepción, cavidades aledañas) o requiere rellenar, y están definidas la secuencia minera y caras libres?"
+      },
+      {
+            "id": "ing_16",
+            "num": 16,
+            "cat": "Ingeniería",
+            "group": "D. Planificación, Constructibilidad y Explotación",
+            "title": "Parámetros de perforación y recepción",
+            "label": "¿Están definidas y habilitables la plataforma de perforación, plataforma de recepción, largo de perforación y manteo?"
+      },
+      {
+            "id": "ing_17",
+            "num": 17,
+            "cat": "Ingeniería",
+            "group": "D. Planificación, Constructibilidad y Explotación",
+            "title": "Reservas cazadas, atrasos y método",
+            "label": "¿Existen reservas cazadas (corte de servicios o acceso), geometrías irregulares/superficie, atrasos (volúmenes + ponderación) o requiere cambio de método?"
+      },
+      {
+            "id": "ing_18",
+            "num": 18,
+            "cat": "Ingeniería",
+            "group": "D. Planificación, Constructibilidad y Explotación",
+            "title": "Registro de inspección previa",
+            "label": "¿El sector cuenta con inspección formal previa registrada?"
+      },
+      {
+            "id": "ing_19",
+            "num": 19,
+            "cat": "Ingeniería",
+            "group": "E. Geología y Topografía",
+            "title": "Validación geológica",
+            "label": "¿El sector está validado por Geología, cuenta con soporte LP / MP / CP, presenta incertidumbre geológica o requiere mapeo / canaleteo?"
+      },
+      {
+            "id": "ing_20",
+            "num": 20,
+            "cat": "Ingeniería",
+            "group": "E. Geología y Topografía",
+            "title": "Actualización topográfica",
+            "label": "¿La cavidad está actualizada por Topografía? (Registrar fecha de última actualización en observaciones)."
+      }
+];
+
+    const TYPE_LABELS = {
+      ingenieria: 'Ingeniería',
+      seguridad: 'Seguridad',
+      ambas: 'Ambas'
     };
 
     // =========================================================
@@ -379,7 +1521,7 @@
     }
 
     // =========================================================
-    // 3. APP STATE
+    // 3. APP STATE & HELPERS
     // =========================================================
     let state = {
       tab: 'inspect',
@@ -390,36 +1532,55 @@
       lastPdfBlobUrl: null
     };
 
-    let draft = {
-      type: 'mixta',
-      mina: CATALOGS.minas[0],
-      veta: CATALOGS.vetas[0],
-      nivel: '',
-      inspectors: [],
-      selectedInspector: CATALOGS.inspectores[0],
-      fecha: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16),
-      obs: '',
-      entryPhotos: []
-    };
+    let openCommentIds = new Set();
+    let pendingPhotoTarget = null;
+    let saveTimer = null;
 
-    function getActiveInspection() { return state.inspections.find(i => i.id === state.activeId) || null; }
-
-    function formatDateTimeNow() {
-      const d = new Date();
-      return d.toLocaleDateString('es-CL') + ' ' + d.toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+    function nowLocalInput() {
+      return new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
     }
 
-    function createBlankSector(type) {
-      const items = [];
-      if (type === 'tecnica' || type === 'mixta') {
-        SECTOR_TEMPLATES.habilitacion.forEach(t => items.push({ ...t, status: '', severity: 'Media', note: '' }));
-        SECTOR_TEMPLATES.geomecanica.forEach(t => items.push({ ...t, status: '', severity: 'Media', note: '', selectedFortifications: [] }));
-      }
-      if (type === 'seguridad' || type === 'mixta') {
-        SECTOR_TEMPLATES.seguridad.forEach(t => items.push({ ...t, status: '', severity: 'Media', note: '' }));
-      }
+    function createEntryChecks() {
+      return ENTRY_SEGURIDAD_TEMPLATE.map(t => ({ ...t, status: '', note: '', photos: [] }));
+    }
+
+    function createBlankDraft() {
       return {
-        id: 'sec_' + Date.now(),
+        inspectors: [],
+        selectedInspector: CATALOGS.inspectores[0],
+        fecha: nowLocalInput(),
+        obs: '',
+        entryChecks: createEntryChecks(),
+        entryPhotos: []
+      };
+    }
+
+    let draft = createBlankDraft();
+
+    function getVetasForMina(mina) {
+      return Object.keys(CATALOGS.modelos[mina] || {});
+    }
+
+    function getLevelsForMinaVeta(mina, veta) {
+      const m = CATALOGS.modelos[mina];
+      if (!m || !veta) return [];
+      return m[veta] || [];
+    }
+
+    function createBlankSector(lastMina) {
+      const mina = (lastMina && CATALOGS.modelos[lastMina]) ? lastMina : CATALOGS.minas[0];
+      const vetas = getVetasForMina(mina);
+      const veta = vetas[0] || '';
+      const items = [
+        ...SECTOR_INGENIERIA_TEMPLATE.map(t => ({ ...t, status: '', note: '', photos: [], ...(t.isFortification ? { selectedFortifications: [] } : {}) })),
+        ...SECTOR_SEGURIDAD_TEMPLATE.map(t => ({ ...t, status: '', note: '', photos: [] }))
+      ];
+      return {
+        id: 'sec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        type: 'ambas',
+        mina,
+        veta,
+        nivel: '',
         name: '',
         startedAt: formatDateTimeNow(),
         closedAt: null,
@@ -427,6 +1588,64 @@
         photos: [],
         generalComment: ''
       };
+    }
+
+    function getActiveInspection() {
+      return state.inspections.find(i => i.id === state.activeId) || null;
+    }
+
+    function getSectorVisibleItems(sec) {
+      const t = sec.type || 'ambas';
+      return (sec.items || []).filter(it => {
+        if (t === 'ingenieria') return it.cat === 'Ingeniería';
+        if (t === 'seguridad') return it.cat === 'Seguridad';
+        return true;
+      });
+    }
+
+    function sectorLocationLabel(s, insp) {
+      const mina = s.mina || (insp && insp.mina) || '';
+      const veta = s.veta || (insp && insp.veta) || '';
+      const nivel = s.nivel || (insp && insp.nivel) || 'S/N';
+      const parts = [mina, veta, nivel ? `Nv. ${nivel}` : ''].filter(Boolean);
+      const loc = parts.join(' · ');
+      return s.name ? `${loc} (${s.name})` : loc;
+    }
+
+    function countItemPhotos(items) {
+      return (items || []).reduce((sum, it) => sum + ((it.photos || []).length), 0);
+    }
+
+    function countSectorTotalPhotos(sec) {
+      return ((sec.photos || []).length) + countItemPhotos(sec.items);
+    }
+
+    function countInspectionTotalPhotos(insp) {
+      return ((insp.entryPhotos || []).length)
+        + countItemPhotos(insp.entryChecks)
+        + (insp.sectors || []).reduce((s, x) => s + countSectorTotalPhotos(x), 0);
+    }
+
+    function isItemAnsweredOrDetailed(it) {
+      return Boolean(
+        it.status
+        || (it.note && it.note.trim())
+        || (it.photos && it.photos.length)
+        || (it.selectedFortifications && it.selectedFortifications.length)
+      );
+    }
+
+    function formatDateTimeNow() {
+      const d = new Date();
+      return d.toLocaleDateString('es-CL') + ' ' + d.toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function scheduleSaveActive() {
+      const active = getActiveInspection();
+      if (!active) return;
+      if (state.currentSector) active.draftSector = state.currentSector;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => { saveInspectionDB(active); }, 350);
     }
 
     function showToast(msg) {
@@ -461,7 +1680,7 @@
     }
 
     // =========================================================
-    // 4. NAVIGATION & RENDER
+    // 4. NAVIGATION & INTERACTIONS
     // =========================================================
     function switchTab(tab) {
       state.tab = tab;
@@ -493,12 +1712,127 @@
       renderInspect();
     }
 
-    function toggleFortification(itemIdx, fortName) {
-      const item = state.currentSector.items[itemIdx];
+    function getItemByScopeAndId(scope, itemId) {
+      if (scope === 'entry') return draft.entryChecks.find(i => i.id === itemId) || null;
+      if (scope === 'sector' && state.currentSector) return state.currentSector.items.find(i => i.id === itemId) || null;
+      return null;
+    }
+
+    function setItemStatus(scope, itemId, status) {
+      const item = getItemByScopeAndId(scope, itemId);
+      if (!item) return;
+      item.status = item.status === status ? '' : status;
+      if (scope === 'sector') scheduleSaveActive();
+      renderInspect();
+    }
+
+    function toggleItemComment(scope, itemId) {
+      const key = `${scope}:${itemId}`;
+      if (openCommentIds.has(key)) openCommentIds.delete(key);
+      else openCommentIds.add(key);
+      renderInspect();
+      if (openCommentIds.has(key)) {
+        const el = document.getElementById(`cmt_${scope}_${itemId}`);
+        if (el) el.focus();
+      }
+    }
+
+    function updateItemNote(scope, itemId, val) {
+      const item = getItemByScopeAndId(scope, itemId);
+      if (!item) return;
+      item.note = val;
+      if (scope === 'sector') scheduleSaveActive();
+    }
+
+    function triggerItemPhoto(scope, itemId) {
+      pendingPhotoTarget = { scope, itemId };
+      const inp = document.getElementById('itemPhotoInput');
+      inp.value = '';
+      inp.click();
+    }
+
+    async function handleItemPhotoUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length || !pendingPhotoTarget) return;
+      const { scope, itemId } = pendingPhotoTarget;
+      const item = getItemByScopeAndId(scope, itemId);
+      if (!item) return;
+      if (!item.photos) item.photos = [];
+      for (const file of files) {
+        const res = await compressImage(file);
+        item.photos.push({
+          id: 'iph_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          dataUrl: res.dataUrl, width: res.width, height: res.height,
+          time: formatDateTimeNow()
+        });
+      }
+      event.target.value = '';
+      if (scope === 'sector') scheduleSaveActive();
+      renderInspect();
+      showToast(`${files.length} foto(s) agregada(s) a la pregunta`);
+    }
+
+    function removeItemPhoto(scope, itemId, pIdx) {
+      const item = getItemByScopeAndId(scope, itemId);
+      if (!item || !item.photos) return;
+      item.photos.splice(pIdx, 1);
+      if (scope === 'sector') scheduleSaveActive();
+      renderInspect();
+    }
+
+    function toggleFortification(itemId, fortIdx) {
+      const fortName = CATALOGS.fortificaciones[fortIdx];
+      const item = getItemByScopeAndId('sector', itemId);
+      if (!item || !fortName) return;
       if (!item.selectedFortifications) item.selectedFortifications = [];
       const i = item.selectedFortifications.indexOf(fortName);
       if (i >= 0) item.selectedFortifications.splice(i, 1);
       else item.selectedFortifications.push(fortName);
+      scheduleSaveActive();
+      renderInspect();
+    }
+
+    function onSectorMinaChange(mina) {
+      if (!state.currentSector) return;
+      state.currentSector.mina = mina;
+      const vetas = getVetasForMina(mina);
+      state.currentSector.veta = vetas[0] || '';
+      state.currentSector.nivel = '';
+      scheduleSaveActive();
+      renderInspect();
+    }
+
+    function onSectorVetaChange(veta) {
+      if (!state.currentSector) return;
+      state.currentSector.veta = veta;
+      state.currentSector.nivel = '';
+      scheduleSaveActive();
+      renderInspect();
+    }
+
+    function onSectorNivelSelect(val) {
+      if (!state.currentSector || !val) return;
+      state.currentSector.nivel = val;
+      const inp = document.getElementById('fSectorNivelInput');
+      if (inp) inp.value = val;
+      scheduleSaveActive();
+    }
+
+    function onSectorNivelInput(val) {
+      if (!state.currentSector) return;
+      state.currentSector.nivel = val;
+      const sel = document.getElementById('fSectorNivelSelect');
+      if (sel) {
+        const hasOpt = Array.from(sel.options).some(o => o.value === val.trim());
+        sel.value = hasOpt ? val.trim() : '';
+      }
+      scheduleSaveActive();
+    }
+
+    function setSectorType(type) {
+      if (!state.currentSector) return;
+      state.currentSector.type = type;
+      scheduleSaveActive();
       renderInspect();
     }
 
@@ -518,6 +1852,92 @@
       showToast(`${files.length} foto(s) de ingreso agregada(s)`);
     }
 
+    async function handlePhotoUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length || !state.currentSector) return;
+      for (const file of files) {
+        const res = await compressImage(file);
+        state.currentSector.photos.push({
+          id: 'ph_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          dataUrl: res.dataUrl, width: res.width, height: res.height,
+          comment: '', tag: 'Registro', time: formatDateTimeNow()
+        });
+      }
+      event.target.value = '';
+      scheduleSaveActive();
+      renderInspect();
+      showToast(`${files.length} foto(s) agregada(s)`);
+    }
+
+    function removePhoto(idx) {
+      state.currentSector.photos.splice(idx, 1);
+      scheduleSaveActive();
+      renderInspect();
+    }
+
+    // =========================================================
+    // 5. RENDER QUESTION CARD & INSPECT VIEW
+    // =========================================================
+    function renderCheckItemHtml(scope, item) {
+      const key = `${scope}:${item.id}`;
+      const hasNote = Boolean(item.note && item.note.trim());
+      const showComment = openCommentIds.has(key) || hasNote;
+      const photoCount = (item.photos || []).length;
+      const tagClass = item.cat === 'Seguridad' ? 'seg' : '';
+
+      return `
+        <div class="check-item">
+          <div class="check-item-header">
+            <span class="q-num">${item.num}</span>
+            <div class="q-text">
+              ${item.title ? `<span class="q-title">${escapeHtml(item.title)}:</span> ` : ''}<span class="q-body">${escapeHtml(item.label)}</span>
+            </div>
+            <span class="cat-tag ${tagClass}">${escapeHtml(item.cat)}</span>
+          </div>
+
+          ${item.isFortification ? `
+            <div style="margin-bottom:9px;">
+              <div class="muted" style="font-size:0.76rem;margin-bottom:4px;">Fortificación instalada (selección múltiple):</div>
+              <div class="pill-grid">
+                ${CATALOGS.fortificaciones.map((f, fIdx) => {
+                  const activePill = (item.selectedFortifications || []).includes(f);
+                  return `<button type="button" class="select-pill ${activePill?'active':''}" onclick="toggleFortification('${item.id}', ${fIdx})">${activePill?'✓ ':''}${escapeHtml(f)}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="tri-group">
+            <button type="button" class="tri-btn si ${item.status==='Sí'?'active':''}" onclick="setItemStatus('${scope}', '${item.id}', 'Sí')">Sí</button>
+            <button type="button" class="tri-btn no ${item.status==='No'?'active':''}" onclick="setItemStatus('${scope}', '${item.id}', 'No')">No</button>
+            <button type="button" class="tri-btn na ${item.status==='N/A'?'active':''}" onclick="setItemStatus('${scope}', '${item.id}', 'N/A')">N/A</button>
+          </div>
+
+          <div class="item-actions">
+            <button type="button" class="mini-btn ${hasNote?'has-data':''}" onclick="toggleItemComment('${scope}', '${item.id}')">💬 ${hasNote ? 'Comentario ✓' : (showComment ? 'Ocultar comentario' : 'Comentario')}</button>
+            <button type="button" class="mini-btn ${photoCount?'has-data':''}" onclick="triggerItemPhoto('${scope}', '${item.id}')">📷 Foto${photoCount ? ` (${photoCount})` : ''}</button>
+          </div>
+
+          ${showComment ? `
+            <div class="item-comment-wrap">
+              <textarea id="cmt_${scope}_${item.id}" placeholder="Escribe un comentario..." oninput="updateItemNote('${scope}', '${item.id}', this.value)">${escapeHtml(item.note || '')}</textarea>
+            </div>
+          ` : ''}
+
+          ${photoCount ? `
+            <div class="thumb-grid">
+              ${item.photos.map((p, pIdx) => `
+                <div class="thumb-card">
+                  <img src="${p.dataUrl}" alt="Foto pregunta" />
+                  <button type="button" class="thumb-del" title="Eliminar foto" onclick="removeItemPhoto('${scope}', '${item.id}', ${pIdx})">×</button>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
     function renderInspect() {
       const container = document.getElementById('viewInspect');
       const active = getActiveInspection();
@@ -527,42 +1947,12 @@
           <div class="card">
             <h2 class="card-title">Nueva Inspección en Mina</h2>
             <p class="muted" style="margin-top:-6px;margin-bottom:14px;">
-              Registra ubicación, inspectores (desde lista) y fotos de ingreso / EPP. Funciona 100% sin señal dentro de la mina.
+              Registra inspectores, autoverificación personal y fotos de ingreso. Luego podrás recorrer cada Mina, Veta y Nivel en bucle.
             </p>
 
             <div class="field">
-              <label>Tipo de formulario</label>
-              <div class="type-grid">
-                <button type="button" class="type-btn ${draft.type==='tecnica'?'active':''}" onclick="draft.type='tecnica';renderInspect()">🔧 Técnica</button>
-                <button type="button" class="type-btn ${draft.type==='seguridad'?'active':''}" onclick="draft.type='seguridad';renderInspect()">🦺 Seguridad</button>
-                <button type="button" class="type-btn ${draft.type==='mixta'?'active':''}" onclick="draft.type='mixta';renderInspect()">📋 Ambas</button>
-              </div>
-            </div>
-
-            <div class="grid-2">
-              <div class="field">
-                <label>Mina</label>
-                <select onchange="draft.mina = this.value">
-                  ${CATALOGS.minas.map(m => `<option value="${m}" ${draft.mina===m?'selected':''}>${m}</option>`).join('')}
-                </select>
-              </div>
-              <div class="field">
-                <label>Veta</label>
-                <select onchange="draft.veta = this.value">
-                  ${CATALOGS.vetas.map(v => `<option value="${v}" ${draft.veta===v?'selected':''}>${v}</option>`).join('')}
-                </select>
-              </div>
-            </div>
-
-            <div class="grid-2">
-              <div class="field">
-                <label>Nivel (escrito a mano)</label>
-                <input type="text" value="${escapeAttr(draft.nivel)}" placeholder="Ej: Nivel 1200" oninput="draft.nivel = this.value" />
-              </div>
-              <div class="field">
-                <label>Fecha y hora ingreso</label>
-                <input type="datetime-local" value="${draft.fecha}" onchange="draft.fecha = this.value" />
-              </div>
+              <label>Fecha y hora ingreso</label>
+              <input type="datetime-local" value="${draft.fecha}" onchange="draft.fecha = this.value" />
             </div>
 
             <div class="field">
@@ -586,7 +1976,13 @@
               <textarea placeholder="Condiciones de ingreso, revisión de EPP, charla..." oninput="draft.obs = this.value">${escapeHtml(draft.obs)}</textarea>
             </div>
 
-            <div class="field">
+            <div class="section-subtitle seg">
+              <span>🦺 Seguridad · A. Autoverificación Personal</span>
+              <span style="font-size:0.68rem;color:var(--muted);">1 vez al ingreso</span>
+            </div>
+            ${draft.entryChecks.map(item => renderCheckItemHtml('entry', item)).join('')}
+
+            <div class="field" style="margin-top:14px;">
               <label>Fotos de Ingreso / EPP (${draft.entryPhotos.length})</label>
               <input id="entryPhotoInput" type="file" accept="image/*" capture="environment" multiple class="hidden" onchange="handleEntryPhotoUpload(event)" />
               <button type="button" class="btn btn-secondary" onclick="document.getElementById('entryPhotoInput').click()">📷 Tomar / Adjuntar Foto de Ingreso</button>
@@ -606,24 +2002,23 @@
                 </div>` : ''}
             </div>
 
-            <button class="btn btn-primary" onclick="startInspection()">▶ Iniciar Recorrido (Ir al Primer Sector)</button>
+            <button class="btn btn-primary" onclick="startInspection()">▶ Iniciar Recorrido (Ir al Primer Sector / Nivel)</button>
           </div>
         `;
         return;
       }
 
-      const totalPhotos = active.entryPhotos.length + active.sectors.reduce((s, x) => s + x.photos.length, 0) + (state.currentSector ? state.currentSector.photos.length : 0);
-      const locationTitle = `${active.mina} · ${active.veta} · ${active.nivel}`;
+      const totalPhotos = countInspectionTotalPhotos(active) + (state.currentSector ? countSectorTotalPhotos(state.currentSector) : 0);
 
       let html = `
         <div class="card" style="border-color: rgba(245,158,11,0.5);">
           <div class="card-title" style="margin-bottom:4px;">
-            <span>⛏ ${escapeHtml(locationTitle)}</span>
+            <span>⛏ Recorrido en curso</span>
             <span class="badge badge-warn">En curso</span>
           </div>
           <div class="muted">
-            Inspectores: <strong>${escapeHtml(active.inspectors.join(', '))}</strong><br/>
-            <strong>${active.sectors.length}</strong> sector(es) cerrado(s) · <strong>${totalPhotos}</strong> foto(s) totales
+            Inspectores: <strong>${escapeHtml((active.inspectors || []).join(', '))}</strong><br/>
+            Ingreso: ${(active.fecha || '').replace('T', ' ')} · <strong>${active.sectors.length}</strong> sector(es) cerrado(s) · <strong>${totalPhotos}</strong> foto(s)
           </div>
         </div>
       `;
@@ -631,21 +2026,28 @@
       if (!state.currentSector) {
         html += `
           <div class="card">
-            <div class="card-title"><span>✅ Sectores cerrados (${active.sectors.length})</span></div>
+            <div class="card-title"><span>✅ Sectores / Niveles cerrados (${active.sectors.length})</span></div>
             ${active.sectors.map((s, idx) => {
-              const fails = s.items.filter(i => i.status === 'Hallazgo').length;
+              const vis = getSectorVisibleItems(s);
+              const siCnt = vis.filter(i => i.status === 'Sí').length;
+              const noCnt = vis.filter(i => i.status === 'No').length;
+              const phCnt = countSectorTotalPhotos(s);
+              const loc = sectorLocationLabel(s, active);
               return `
                 <div class="sector-chip">
-                  <div>
-                    <div style="font-weight:700;font-size:0.9rem;">${idx + 1}. ${escapeHtml(s.name)}</div>
-                    <div class="muted" style="font-size:0.78rem;">${s.closedAt || s.startedAt} · ${s.photos.length} foto(s) · ${fails > 0 ? `<span style="color:#fca5a5;">${fails} hallazgo(s)</span>` : 'Sin hallazgos'}</div>
+                  <div style="min-width:0;">
+                    <div style="font-weight:700;font-size:0.9rem;word-break:break-word;">${idx + 1}. ${escapeHtml(loc)}</div>
+                    <div class="muted" style="font-size:0.76rem;margin-top:2px;">
+                      <span class="badge badge-info" style="font-size:0.65rem;padding:2px 6px;">${TYPE_LABELS[s.type] || 'Ambas'}</span>
+                      · Sí: ${siCnt} · No: ${noCnt} · ${phCnt} foto(s)
+                    </div>
                   </div>
                   <button class="btn btn-secondary btn-sm" onclick="editSavedSector('${s.id}')">Editar</button>
                 </div>`;
-            }).join('')}
+            }).join('') || '<div class="muted">Aún no hay sectores cerrados.</div>'}
 
             <div class="stack" style="margin-top:16px;">
-              <button type="button" class="btn btn-primary" onclick="openNewSector()">➕ Agregar Nuevo Sector (#${active.sectors.length + 1})</button>
+              <button type="button" class="btn btn-primary" onclick="openNewSector()">➕ Agregar Nuevo Sector / Nivel (#${active.sectors.length + 1})</button>
               <button type="button" class="btn btn-success" onclick="finishInspection()">🏁 Finalizar Recorrido (Salida de Mina)</button>
             </div>
           </div>
@@ -657,73 +2059,94 @@
       const sec = state.currentSector;
       const isEditingExisting = active.sectors.some(s => s.id === sec.id);
       const sectorNumber = isEditingExisting ? (active.sectors.findIndex(s => s.id === sec.id) + 1) : (active.sectors.length + 1);
+      const vetas = getVetasForMina(sec.mina);
+      const levels = getLevelsForMinaVeta(sec.mina, sec.veta);
+      const selectedLevelMatches = levels.includes((sec.nivel || '').trim());
 
-      const renderGroup = (catName, tagClass) => {
-        const groupItems = sec.items.map((item, idx) => ({ item, idx })).filter(x => x.item.cat === catName);
-        if (!groupItems.length) return '';
-        return `
-          <div class="section-subtitle">${catName}</div>
-          ${groupItems.map(({ item, idx }) => `
-            <div class="check-item">
-              <div class="check-item-header">
-                <span>${item.label}</span>
-                <span class="cat-tag ${tagClass}">${item.cat}</span>
-              </div>
+      const ingItems = sec.items.filter(it => it.cat === 'Ingeniería');
+      const segItems = sec.items.filter(it => it.cat === 'Seguridad');
+      const showIng = sec.type === 'ingenieria' || sec.type === 'ambas';
+      const showSeg = sec.type === 'seguridad' || sec.type === 'ambas';
 
-              ${item.isFortification ? `
-                <div style="margin-bottom:8px;">
-                  <div class="muted" style="font-size:0.78rem;margin-bottom:4px;">Selecciona las fortificaciones instaladas:</div>
-                  <div class="pill-grid">
-                    ${CATALOGS.fortificaciones.map(f => {
-                      const activePill = (item.selectedFortifications || []).includes(f);
-                      return `<button type="button" class="select-pill ${activePill?'active':''}" onclick="toggleFortification(${idx}, '${escapeAttr(f)}')">${activePill?'✓ ':''}${escapeHtml(f)}</button>`;
-                    }).join('')}
-                  </div>
-                </div>
-              ` : ''}
-
-              <div class="tri-group">
-                <button type="button" class="tri-btn ok ${item.status==='OK'?'active':''}" onclick="setCheckStatus(${idx}, 'OK')">✓ OK</button>
-                <button type="button" class="tri-btn fail ${item.status==='Hallazgo'?'active':''}" onclick="setCheckStatus(${idx}, 'Hallazgo')">⚠ Hallazgo</button>
-                <button type="button" class="tri-btn na ${item.status==='N/A'?'active':''}" onclick="setCheckStatus(${idx}, 'N/A')">— N/A</button>
-              </div>
-              ${item.status === 'Hallazgo' ? `
-                <div style="margin-top:8px;">
-                  <select onchange="state.currentSector.items[${idx}].severity = this.value">
-                    <option value="Baja" ${item.severity==='Baja'?'selected':''}>Criticidad: Baja</option>
-                    <option value="Media" ${item.severity==='Media'?'selected':''}>Criticidad: Media</option>
-                    <option value="Alta" ${item.severity==='Alta'?'selected':''}>Criticidad: Alta</option>
-                    <option value="Crítica" ${item.severity==='Crítica'?'selected':''}>Criticidad: CRÍTICA</option>
-                  </select>
-                </div>
-                <div style="margin-top:6px;">
-                  <input type="text" placeholder="Detalle del hallazgo o acción..." value="${escapeAttr(item.note)}" oninput="state.currentSector.items[${idx}].note = this.value" />
-                </div>` : ''}
-            </div>
-          `).join('')}
-        `;
-      };
+      const ingGroups = [];
+      if (showIng) {
+        ingItems.forEach(it => {
+          let g = ingGroups.find(x => x.name === it.group);
+          if (!g) { g = { name: it.group, items: [] }; ingGroups.push(g); }
+          g.items.push(it);
+        });
+      }
 
       html += `
         <div class="card">
           <div class="card-title">
-            <span>📍 ${sectorNumber === 1 && !isEditingExisting ? 'Primer Sector' : 'Sector #' + sectorNumber}</span>
+            <span>📍 ${isEditingExisting ? 'Editar ' : ''}Sector / Nivel #${sectorNumber}</span>
             <span class="badge">${sec.startedAt}</span>
           </div>
 
           <div class="field">
-            <label>Nombre del Sector / Postura</label>
-            <input type="text" value="${escapeAttr(sec.name)}" placeholder="Ej: Galería Norte — Estocada 4" oninput="state.currentSector.name = this.value" />
+            <label>Tipo de inspección para este nivel</label>
+            <div class="type-grid">
+              <button type="button" class="type-btn ${sec.type==='ingenieria'?'active':''}" onclick="setSectorType('ingenieria')">🔧 Ingeniería</button>
+              <button type="button" class="type-btn ${sec.type==='seguridad'?'active':''}" onclick="setSectorType('seguridad')">🦺 Seguridad</button>
+              <button type="button" class="type-btn ${sec.type==='ambas'?'active':''}" onclick="setSectorType('ambas')">📋 Ambas</button>
+            </div>
           </div>
 
-          ${renderGroup('Habilitación', '')}
-          ${renderGroup('Geomecánica', 'geo')}
-          ${renderGroup('Seguridad', 'seg')}
+          <div class="grid-2">
+            <div class="field">
+              <label>Mina</label>
+              <select onchange="onSectorMinaChange(this.value)">
+                ${CATALOGS.minas.map(m => `<option value="${escapeAttr(m)}" ${sec.mina===m?'selected':''}>${escapeHtml(m)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label>Veta (${vetas.length})</label>
+              <select onchange="onSectorVetaChange(this.value)">
+                ${vetas.map(v => `<option value="${escapeAttr(v)}" ${sec.veta===v?'selected':''}>${escapeHtml(v)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
 
-          <div class="section-subtitle">Fotos del Sector (${sec.photos.length})</div>
+          <div class="field">
+            <label>Nivel (sugerido o manual)</label>
+            <div class="nivel-row">
+              <select id="fSectorNivelSelect" onchange="onSectorNivelSelect(this.value)" ${levels.length ? '' : 'disabled'}>
+                <option value="">${levels.length ? '— Sugeridos —' : 'Sin sugerencias'}</option>
+                ${levels.map(lv => `<option value="${escapeAttr(lv)}" ${selectedLevelMatches && sec.nivel.trim()===lv ? 'selected' : ''}>${escapeHtml(lv)}</option>`).join('')}
+              </select>
+              <input id="fSectorNivelInput" type="text" value="${escapeAttr(sec.nivel)}" placeholder="Ej: 940" oninput="onSectorNivelInput(this.value)" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Sector / Postura (opcional)</label>
+            <input type="text" value="${escapeAttr(sec.name)}" placeholder="Ej: Galería Norte — Estocada 4" oninput="state.currentSector.name = this.value; scheduleSaveActive()" />
+          </div>
+
+          ${showSeg ? `
+            <div class="section-subtitle seg">
+              <span>🦺 Seguridad — Condiciones del Sector</span>
+              <span style="font-size:0.68rem;color:var(--muted);">11 ítems</span>
+            </div>
+            ${segItems.map(item => renderCheckItemHtml('sector', item)).join('')}
+          ` : ''}
+
+          ${showIng ? `
+            <div class="section-subtitle ing">
+              <span>🔧 Ingeniería — Habilitación</span>
+              <span style="font-size:0.68rem;color:var(--muted);">20 ítems</span>
+            </div>
+            ${ingGroups.map(g => `
+              <div class="group-header">${escapeHtml(g.name)}</div>
+              ${g.items.map(item => renderCheckItemHtml('sector', item)).join('')}
+            `).join('')}
+          ` : ''}
+
+          <div class="section-subtitle">Fotos generales del Sector / Nivel (${sec.photos.length})</div>
           <div class="field">
             <input id="photoInput" type="file" accept="image/*" capture="environment" multiple class="hidden" onchange="handlePhotoUpload(event)" />
-            <button type="button" class="btn btn-secondary" onclick="document.getElementById('photoInput').click()">📷 Tomar Foto / Adjuntar</button>
+            <button type="button" class="btn btn-secondary" onclick="document.getElementById('photoInput').click()">📷 Tomar Foto General / Adjuntar</button>
             <div class="photo-list">
               ${sec.photos.map((p, pIdx) => `
                 <div class="photo-card">
@@ -733,24 +2156,20 @@
                       <span>Foto #${pIdx + 1} · ${p.time}</span>
                       <button type="button" class="btn btn-danger btn-sm" onclick="removePhoto(${pIdx})">Eliminar</button>
                     </div>
-                    <select onchange="state.currentSector.photos[${pIdx}].tag = this.value">
-                      <option value="Normal" ${p.tag==='Normal'?'selected':''}>Etiqueta: Registro normal</option>
-                      <option value="Observación" ${p.tag==='Observación'?'selected':''}>Etiqueta: Observación</option>
-                      <option value="Hallazgo Crítico" ${p.tag==='Hallazgo Crítico'?'selected':''}>Etiqueta: Hallazgo Crítico</option>
-                    </select>
-                    <textarea placeholder="Comentario de esta foto..." oninput="state.currentSector.photos[${pIdx}].comment = this.value">${escapeHtml(p.comment)}</textarea>
+                    <textarea placeholder="Comentario de esta foto..." oninput="state.currentSector.photos[${pIdx}].comment = this.value; scheduleSaveActive()">${escapeHtml(p.comment || '')}</textarea>
                   </div>
                 </div>`).join('')}
             </div>
           </div>
 
           <div class="field">
-            <label>Comentario general del sector</label>
-            <textarea placeholder="Observaciones adicionales de este sector..." oninput="state.currentSector.generalComment = this.value">${escapeHtml(sec.generalComment)}</textarea>
+            <label>Comentario general del sector / nivel</label>
+            <textarea placeholder="Observaciones adicionales de este sector..." oninput="state.currentSector.generalComment = this.value; scheduleSaveActive()">${escapeHtml(sec.generalComment || '')}</textarea>
           </div>
 
           <div class="stack" style="margin-top:16px;">
-            <button type="button" class="btn btn-primary" onclick="closeSector()">✔ Cerrar Sector</button>
+            <button type="button" class="btn btn-primary" onclick="closeSector()">✔ Cerrar Sector / Nivel</button>
+            ${(active.sectors.length > 0 || isEditingExisting) ? `<button type="button" class="btn btn-secondary" onclick="cancelSectorEdit()">Cancelar</button>` : ''}
           </div>
         </div>
       `;
@@ -760,76 +2179,79 @@
 
     async function startInspection() {
       const inspectors = draft.inspectors.length ? [...draft.inspectors] : [draft.selectedInspector];
-      const nivel = draft.nivel.trim() || 'Nivel S/N';
-
       const insp = {
         id: 'insp_' + Date.now(),
         createdAt: Date.now(),
         status: 'in_progress',
         synced: false,
-        type: draft.type,
-        mina: draft.mina,
-        veta: draft.veta,
-        nivel,
+        version: 2,
         inspectors,
         fecha: draft.fecha,
         obs: draft.obs.trim(),
+        entryChecks: JSON.parse(JSON.stringify(draft.entryChecks)),
         entryPhotos: [...draft.entryPhotos],
         sectors: []
       };
 
+      state.currentSector = createBlankSector();
+      insp.draftSector = state.currentSector;
       await saveInspectionDB(insp);
       state.inspections.unshift(insp);
       state.activeId = insp.id;
-      state.currentSector = createBlankSector(insp.type);
 
-      draft.nivel = '';
-      draft.obs = '';
-      draft.entryPhotos = [];
+      openCommentIds = new Set();
+      draft = createBlankDraft();
 
-      showToast('Recorrido iniciado — Primer Sector');
+      showToast('Recorrido iniciado — Sector / Nivel #1');
       renderInspect();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function setCheckStatus(idx, status) { state.currentSector.items[idx].status = status; renderInspect(); }
-
-    async function handlePhotoUpload(event) {
-      const files = Array.from(event.target.files || []);
-      if (!files.length) return;
-      for (const file of files) {
-        const res = await compressImage(file);
-        state.currentSector.photos.push({
-          id: 'ph_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-          dataUrl: res.dataUrl, width: res.width, height: res.height,
-          comment: '', tag: 'Normal', time: formatDateTimeNow()
-        });
-      }
-      event.target.value = '';
-      renderInspect();
-      showToast(`${files.length} foto(s) agregada(s)`);
-    }
-
-    function removePhoto(idx) { state.currentSector.photos.splice(idx, 1); renderInspect(); }
-
     async function closeSector() {
       const active = getActiveInspection();
       const sec = state.currentSector;
-      if (!sec.name.trim()) { showToast('Escribe el nombre del sector antes de cerrarlo'); return; }
+      if (!sec.nivel || !sec.nivel.trim()) {
+        sec.nivel = 'S/N';
+      } else {
+        sec.nivel = sec.nivel.trim();
+      }
+      sec.name = (sec.name || '').trim();
       sec.closedAt = formatDateTimeNow();
+
       const existingIdx = active.sectors.findIndex(s => s.id === sec.id);
       if (existingIdx >= 0) active.sectors[existingIdx] = sec;
       else active.sectors.push(sec);
 
+      delete active.draftSector;
+      clearTimeout(saveTimer);
       await saveInspectionDB(active);
       state.currentSector = null;
-      showToast(`Sector "${sec.name}" cerrado`);
+      openCommentIds = new Set();
+      showToast(`Cerrado: ${sectorLocationLabel(sec, active)}`);
+      renderInspect();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function cancelSectorEdit() {
+      const active = getActiveInspection();
+      if (active) {
+        delete active.draftSector;
+        clearTimeout(saveTimer);
+        await saveInspectionDB(active);
+      }
+      state.currentSector = null;
+      openCommentIds = new Set();
       renderInspect();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function openNewSector() {
-      state.currentSector = createBlankSector(getActiveInspection().type);
+      const active = getActiveInspection();
+      const last = active.sectors.length ? active.sectors[active.sectors.length - 1] : null;
+      state.currentSector = createBlankSector(last ? last.mina : null);
+      openCommentIds = new Set();
+      active.draftSector = state.currentSector;
+      saveInspectionDB(active);
       renderInspect();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -838,19 +2260,30 @@
       const found = getActiveInspection().sectors.find(s => s.id === sectorId);
       if (!found) return;
       state.currentSector = JSON.parse(JSON.stringify(found));
+      // Backfill any missing items from template if switching types later
+      const existingIds = new Set((state.currentSector.items || []).map(i => i.id));
+      [...SECTOR_INGENIERIA_TEMPLATE, ...SECTOR_SEGURIDAD_TEMPLATE].forEach(t => {
+        if (!existingIds.has(t.id)) {
+          state.currentSector.items.push({ ...t, status: '', note: '', photos: [], ...(t.isFortification ? { selectedFortifications: [] } : {}) });
+        }
+      });
+      openCommentIds = new Set();
       renderInspect();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     async function finishInspection() {
       const active = getActiveInspection();
-      if (active.sectors.length === 0) { showToast('Cierra al menos un sector antes de finalizar'); return; }
+      if (active.sectors.length === 0) { showToast('Cierra al menos un sector / nivel antes de finalizar'); return; }
       active.status = 'completed';
       active.finishedAt = formatDateTimeNow();
+      delete active.draftSector;
+      clearTimeout(saveTimer);
       await saveInspectionDB(active);
       const finishedId = active.id;
       state.activeId = null;
       state.currentSector = null;
+      openCommentIds = new Set();
       switchTab('history');
       state.viewingReportId = finishedId;
       renderHistory();
@@ -858,32 +2291,76 @@
     }
 
     // =========================================================
-    // 5. HISTORY & SETTINGS
+    // 6. HISTORY & OFFLINE SETTINGS
     // =========================================================
+    function resumeInspection(id) {
+      const insp = state.inspections.find(i => i.id === id);
+      if (!insp) return;
+      state.activeId = insp.id;
+      state.currentSector = insp.draftSector ? JSON.parse(JSON.stringify(insp.draftSector)) : null;
+      switchTab('inspect');
+      showToast('Inspección retomada');
+    }
+
+    function renderItemSummaryRow(it) {
+      const statusBadgeClass = it.status === 'Sí' ? 'badge-ok' : (it.status === 'No' ? 'badge-danger' : '');
+      const titlePart = it.title ? `<strong>${escapeHtml(it.title)}:</strong> ` : '';
+      return `
+        <div style="padding:7px 0;border-bottom:1px solid var(--border);font-size:0.84rem;">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
+            <span>
+              <strong style="color:var(--muted);">[${escapeHtml(it.cat)}${it.num ? ' #' + it.num : ''}]</strong>
+              ${titlePart}${escapeHtml(it.label)}
+              ${(it.selectedFortifications && it.selectedFortifications.length) ? `<br/><span style="color:#d8b4fe;">Fortificación: ${escapeHtml(it.selectedFortifications.join(', '))}</span>` : ''}
+              ${it.note ? `<br/><span class="muted">↳ ${escapeHtml(it.note)}</span>` : ''}
+            </span>
+            ${it.status ? `<span class="badge ${statusBadgeClass}" style="height:fit-content;">${escapeHtml(it.status)}${it.severity ? ` (${escapeHtml(it.severity)})` : ''}</span>` : ''}
+          </div>
+          ${(it.photos && it.photos.length) ? `
+            <div class="thumb-grid" style="margin-top:6px;">
+              ${it.photos.map(p => `<div class="thumb-card"><img src="${p.dataUrl}" alt="Foto ítem" /></div>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
     function renderHistory() {
       const container = document.getElementById('viewHistory');
       if (state.viewingReportId) {
         const insp = state.inspections.find(i => i.id === state.viewingReportId);
         if (!insp) { state.viewingReportId = null; renderHistory(); return; }
-        const totalPhotos = (insp.entryPhotos || []).length + insp.sectors.reduce((s, x) => s + x.photos.length, 0);
-        const totalFails = insp.sectors.reduce((s, x) => s + x.items.filter(i => i.status === 'Hallazgo').length, 0);
-        const loc = `${insp.mina} · ${insp.veta} · ${insp.nivel}`;
+        const totalPhotos = countInspectionTotalPhotos(insp);
+        const entryAnswered = (insp.entryChecks || []).filter(isItemAnsweredOrDetailed);
+        const minasSet = [...new Set((insp.sectors || []).map(s => s.mina || insp.mina).filter(Boolean))];
+        const headerTitle = minasSet.length ? minasSet.join(', ') : (insp.mina || 'Inspección');
 
         container.innerHTML = `
           <div style="margin-bottom:12px;"><button class="btn btn-secondary btn-sm" onclick="state.viewingReportId=null;renderHistory()">← Volver</button></div>
           <div class="card">
-            <div class="card-title"><span>📄 ${escapeHtml(loc)}</span><span class="badge badge-ok">Finalizada</span></div>
+            <div class="card-title">
+              <span>📄 ${escapeHtml(headerTitle)}</span>
+              <span class="badge ${insp.status==='completed'?'badge-ok':'badge-warn'}">${insp.status==='completed'?'Finalizada':'En curso'}</span>
+            </div>
             <div class="muted" style="margin-bottom:12px;">
               Inspectores: <strong>${escapeHtml((insp.inspectors || []).join(', '))}</strong><br/>
-              Ingreso: ${insp.fecha ? insp.fecha.replace('T', ' ') : ''}<br/>
-              Sectores: <strong>${insp.sectors.length}</strong> · Hallazgos: <strong>${totalFails}</strong> · Fotos: <strong>${totalPhotos}</strong>
+              Ingreso: ${escapeHtml((insp.fecha || '').replace('T', ' '))}<br/>
+              Sectores / Niveles: <strong>${(insp.sectors || []).length}</strong> · Fotos: <strong>${totalPhotos}</strong>
             </div>
             ${insp.obs ? `<p style="font-size:0.88rem;margin:0 0 12px;"><strong>Obs. ingreso:</strong> ${escapeHtml(insp.obs)}</p>` : ''}
             <div class="stack">
+              ${insp.status === 'in_progress' ? `<button class="btn btn-success" onclick="resumeInspection('${insp.id}')">▶ Retomar Recorrido</button>` : ''}
               <button class="btn btn-primary" onclick="exportPDF('${insp.id}')">📥 Generar / Descargar Informe PDF</button>
               <button class="btn btn-danger" onclick="removeInspection('${insp.id}')">🗑 Eliminar</button>
             </div>
           </div>
+
+          ${entryAnswered.length ? `
+            <div class="card">
+              <div class="card-title"><span>🦺 Autoverificación Personal (${entryAnswered.length})</span></div>
+              ${entryAnswered.map(renderItemSummaryRow).join('')}
+            </div>
+          ` : ''}
 
           ${(insp.entryPhotos || []).length ? `
             <div class="card">
@@ -897,25 +2374,25 @@
               </div>
             </div>` : ''}
 
-          ${insp.sectors.map((s, idx) => `
-            <div class="card">
-              <div class="card-title"><span>${idx + 1}. ${escapeHtml(s.name)}</span><span class="badge">${s.closedAt || s.startedAt}</span></div>
-              ${s.items.filter(i => i.status || (i.selectedFortifications && i.selectedFortifications.length)).map(i => `
-                <div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:0.86rem;display:flex;justify-content:space-between;gap:8px;">
-                  <span>
-                    <strong style="color:var(--muted);">[${i.cat}]</strong> ${i.label}
-                    ${(i.selectedFortifications && i.selectedFortifications.length) ? `<br/><span style="color:#d8b4fe;">Tipos: ${escapeHtml(i.selectedFortifications.join(', '))}</span>` : ''}
-                    ${i.note ? `<br/><span class="muted">↳ ${escapeHtml(i.note)}</span>` : ''}
-                  </span>
-                  ${i.status ? `<span class="badge ${i.status==='OK'?'badge-ok':i.status==='Hallazgo'?'badge-danger':''}" style="height:fit-content;">${i.status}${i.status==='Hallazgo'?` (${i.severity})`:''}</span>` : ''}
-                </div>`).join('') || '<div class="muted">Sin ítems marcados.</div>'}
-              ${s.generalComment ? `<p style="margin:10px 0 0;font-size:0.88rem;"><strong>Comentario:</strong> ${escapeHtml(s.generalComment)}</p>` : ''}
-              ${s.photos.length ? `<div class="photo-list">${s.photos.map((p, pIdx) => `
-                <div class="photo-card"><img src="${p.dataUrl}" /><div class="photo-body">
-                  <div class="photo-meta"><span>Foto #${pIdx+1} · ${p.time}</span><span class="badge">${p.tag}</span></div>
-                  <div style="font-size:0.86rem;">${escapeHtml(p.comment || 'Sin comentario')}</div>
-                </div></div>`).join('')}</div>` : ''}
-            </div>`).join('')}
+          ${(insp.sectors || []).map((s, idx) => {
+            const loc = sectorLocationLabel(s, insp);
+            const visItems = (s.type ? getSectorVisibleItems(s) : (s.items || [])).filter(isItemAnsweredOrDetailed);
+            return `
+              <div class="card">
+                <div class="card-title">
+                  <span>${idx + 1}. ${escapeHtml(loc)}</span>
+                  <span class="badge badge-info">${TYPE_LABELS[s.type] || 'Ambas'}</span>
+                </div>
+                <div class="muted" style="font-size:0.76rem;margin:-6px 0 8px;">${escapeHtml(s.closedAt || s.startedAt || '')}</div>
+                ${visItems.map(renderItemSummaryRow).join('') || '<div class="muted">Sin ítems marcados.</div>'}
+                ${s.generalComment ? `<p style="margin:10px 0 0;font-size:0.88rem;"><strong>Comentario general:</strong> ${escapeHtml(s.generalComment)}</p>` : ''}
+                ${(s.photos || []).length ? `<div class="photo-list">${s.photos.map((p, pIdx) => `
+                  <div class="photo-card"><img src="${p.dataUrl}" /><div class="photo-body">
+                    <div class="photo-meta"><span>Foto general #${pIdx+1} · ${p.time}</span></div>
+                    <div style="font-size:0.86rem;">${escapeHtml(p.comment || 'Sin comentario')}</div>
+                  </div></div>`).join('')}</div>` : ''}
+              </div>`;
+          }).join('')}
         `;
         return;
       }
@@ -925,29 +2402,42 @@
         return;
       }
 
-      container.innerHTML = state.inspections.map(insp => `
-        <div class="card" style="cursor:pointer;" onclick="state.viewingReportId='${insp.id}';renderHistory()">
-          <div class="card-title" style="margin-bottom:4px;"><span>${escapeHtml(insp.mina)} · ${escapeHtml(insp.veta)} · ${escapeHtml(insp.nivel)}</span><span class="badge ${insp.status==='completed'?'badge-ok':'badge-warn'}">${insp.status==='completed'?'Finalizada':'En curso'}</span></div>
-          <div class="muted">${escapeHtml((insp.inspectors || []).join(', '))} · ${insp.sectors.length} sector(es)</div>
-        </div>`).join('');
+      container.innerHTML = state.inspections.map(insp => {
+        const minasSet = [...new Set((insp.sectors || []).map(s => s.mina || insp.mina).filter(Boolean))];
+        const title = minasSet.length ? minasSet.join(', ') : (insp.mina || 'Inspección');
+        const totalPhotos = countInspectionTotalPhotos(insp);
+        return `
+          <div class="card" style="cursor:pointer;" onclick="state.viewingReportId='${insp.id}';renderHistory()">
+            <div class="card-title" style="margin-bottom:4px;">
+              <span>${escapeHtml(title)}</span>
+              <span class="badge ${insp.status==='completed'?'badge-ok':'badge-warn'}">${insp.status==='completed'?'Finalizada':'En curso'}</span>
+            </div>
+            <div class="muted">${escapeHtml((insp.fecha || '').replace('T', ' '))} · ${(insp.sectors || []).length} sector(es) · ${totalPhotos} foto(s)</div>
+            <div class="muted" style="font-size:0.78rem;margin-top:2px;">${escapeHtml((insp.inspectors || []).join(', '))}</div>
+          </div>`;
+      }).join('');
     }
 
     async function removeInspection(id) {
       if (!confirm('¿Eliminar esta inspección del dispositivo?')) return;
       await deleteInspectionDB(id);
       state.inspections = state.inspections.filter(i => i.id !== id);
+      if (state.activeId === id) { state.activeId = null; state.currentSector = null; }
       state.viewingReportId = null;
       renderHistory();
       showToast('Eliminada');
     }
 
     function renderSettings() {
-      const pending = state.inspections.filter(i => !i.synced).length;
+      const totalVetas = Object.values(CATALOGS.modelos).reduce((s, v) => s + Object.keys(v).length, 0);
       document.getElementById('viewSettings').innerHTML = `
         <div class="card">
           <h2 class="card-title">Estado Offline (IndexedDB)</h2>
           <p class="muted">Guardado local y generador PDF 100% nativos (sin dependencias externas). Listo para trabajar sin señal dentro de la mina.</p>
-          <p class="muted" style="margin-top:8px;">Inspecciones guardadas localmente: <strong>${state.inspections.length}</strong> (${pending} pendientes de nube).</p>
+          <p class="muted" style="margin-top:8px;">
+            Inspecciones guardadas localmente: <strong>${state.inspections.length}</strong><br/>
+            Catálogos precargados: <strong>${CATALOGS.minas.length}</strong> minas · <strong>${totalVetas}</strong> vetas · <strong>${CATALOGS.inspectores.length}</strong> inspectores.
+          </p>
         </div>
         <div class="card">
           <h2 class="card-title">📱 Cómo instalar en iPhone / Android</h2>
@@ -962,16 +2452,23 @@
     }
 
     // =========================================================
-    // 6. PURE-JS OFFLINE PDF 1.4 GENERATOR
+    // 7. PURE-JS OFFLINE PDF 1.4 GENERATOR
     // =========================================================
     function pdfEscape(str) {
-      const clean = String(str || '').replace(/[^\x20-\xFF]/g, ' ');
+      const normalized = String(str || '')
+        .replace(/[—–]/g, '-')
+        .replace(/[“”]/g, '"')
+        .replace(/[‘’]/g, "'")
+        .replace(/→/g, '->')
+        .replace(/≤/g, '<=')
+        .replace(/≥/g, '>=')
+        .replace(/[^\x20-\xFF]/g, ' ');
       let out = '';
-      for (let i = 0; i < clean.length; i++) {
-        const c = clean.charCodeAt(i);
-        if (c === 40 || c === 41 || c === 92) out += '\\' + clean[i];
+      for (let i = 0; i < normalized.length; i++) {
+        const c = normalized.charCodeAt(i);
+        if (c === 40 || c === 41 || c === 92) out += '\\' + normalized[i];
         else if (c > 126) out += '\\' + c.toString(8).padStart(3, '0');
-        else out += clean[i];
+        else out += normalized[i];
       }
       return out;
     }
@@ -1004,68 +2501,124 @@
       let curPage = null, y = 0, imgCounter = 0;
 
       const newPage = () => { curPage = { cmds: [], images: [] }; pages.push(curPage); y = H - 45; };
-      const ensureSpace = (needed) => { if (!curPage || y - needed < 45) newPage(); };
-      const addText = (txt, size = 10, bold = false, x = M, r = 0.08, g = 0.12, b = 0.2) => {
+      const ensureSpace = (needed) => { if (!curPage || y - needed < 48) newPage(); };
+      const addText = (txt, size = 9.5, bold = false, x = M, r = 0.08, g = 0.12, b = 0.2) => {
         ensureSpace(size + 6);
         curPage.cmds.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${r} ${g} ${b} rg ${x} ${y} Td (${pdfEscape(txt)}) Tj ET`);
-        y -= (size + 4.5);
+        y -= (size + 4.2);
       };
-      const addRect = (x, rectY, w, h, r, g, b) => { curPage.cmds.push(`${r} ${g} ${b} rg ${x} ${rectY} ${w} ${h} re f`); };
+      const addRect = (x, rectY, w, h, r, g, b) => {
+        curPage.cmds.push(`${r} ${g} ${b} rg ${x} ${rectY} ${w} ${h} re f`);
+      };
+      const addLine = (x1, y1, x2, y2, r = 0.2, g = 0.25, b = 0.35) => {
+        curPage.cmds.push(`${r} ${g} ${b} RG 0.8 w ${x1} ${y1} m ${x2} ${y2} l S`);
+      };
       const addPhoto = (photo, caption) => {
-        const boxH = 140, boxW = 190;
+        const boxH = 132, boxW = 176;
         ensureSpace(boxH + 14);
         const imgName = `Im${++imgCounter}`;
         curPage.images.push({ name: imgName, bytes: base64ToUint8(photo.dataUrl), w: photo.width || 800, h: photo.height || 600 });
         const imgY = y - boxH + 10;
         curPage.cmds.push(`q ${boxW} 0 0 ${boxH} ${M} ${imgY} cm /${imgName} Do Q`);
         let ty = y - 4;
-        for (const l of wrapText(caption, 52)) {
-          curPage.cmds.push(`BT /F1 9 Tf 0.15 0.2 0.3 rg ${M + boxW + 12} ${ty} Td (${pdfEscape(l)}) Tj ET`);
-          ty -= 13;
+        for (const l of wrapText(caption, 54)) {
+          curPage.cmds.push(`BT /F1 8.5 Tf 0.15 0.2 0.3 rg ${M + boxW + 12} ${ty} Td (${pdfEscape(l)}) Tj ET`);
+          ty -= 12;
         }
-        y = imgY - 14;
+        y = imgY - 12;
+      };
+      const addPdfItem = (item) => {
+        const isNo = item.status === 'No' || item.status === 'Hallazgo';
+        const statusStr = item.status ? `[${item.status}${item.severity ? ' - ' + item.severity : ''}] ` : '';
+        const numStr = item.num ? `#${item.num} ` : '';
+        const titleStr = item.title ? `${item.title}: ` : '';
+        wrapText(`[${item.cat} ${numStr.trim()}] ${statusStr}${titleStr}${item.label}`, 88).forEach(l =>
+          addText(l, 8.8, isNo, M + 4, isNo ? 0.72 : 0.1, isNo ? 0.12 : 0.16, isNo ? 0.12 : 0.24)
+        );
+        if (item.selectedFortifications && item.selectedFortifications.length) {
+          wrapText(`   Fortificación: ${item.selectedFortifications.join(', ')}`, 86).forEach(l => addText(l, 8.5, false, M + 10, 0.35, 0.18, 0.55));
+        }
+        if (item.note && item.note.trim()) {
+          wrapText(`   Comentario: ${item.note.trim()}`, 86).forEach(l => addText(l, 8.5, false, M + 10, 0.28, 0.33, 0.41));
+        }
+        if (item.photos && item.photos.length) {
+          item.photos.forEach((p, idx) => addPhoto(p, `${item.cat} ${numStr.trim()} - Foto #${idx + 1} (${p.time || ''})`));
+        }
+        y -= 2;
       };
 
       newPage();
-      addRect(0, H - 78, W, 78, 0.06, 0.09, 0.16);
-      curPage.cmds.push(`BT /F2 16 Tf 0.96 0.62 0.04 rg ${M} ${H - 32} Td (${pdfEscape('INFORME DE INSPECCION EN MINA')}) Tj ET`);
-      curPage.cmds.push(`BT /F1 10 Tf 0.9 0.92 0.96 rg ${M} ${H - 50} Td (${pdfEscape(`Mina: ${insp.mina}  |  Veta: ${insp.veta}  |  Nivel: ${insp.nivel}`)}) Tj ET`);
-      curPage.cmds.push(`BT /F1 9.5 Tf 0.8 0.85 0.92 rg ${M} ${H - 65} Td (${pdfEscape(`Inspectores: ${(insp.inspectors || []).join(', ')}  |  Ingreso: ${(insp.fecha || '').replace('T', ' ')}`)}) Tj ET`);
-      y = H - 100;
+      addRect(0, H - 76, W, 76, 0.06, 0.09, 0.16);
+      curPage.cmds.push(`BT /F2 16 Tf 0.96 0.62 0.04 rg ${M} ${H - 30} Td (${pdfEscape('INFORME DE INSPECCION EN MINA')}) Tj ET`);
+      curPage.cmds.push(`BT /F1 9.5 Tf 0.9 0.92 0.96 rg ${M} ${H - 48} Td (${pdfEscape(`Ingreso: ${(insp.fecha || '').replace('T', ' ')}  |  Sectores / Niveles: ${(insp.sectors || []).length}`)}) Tj ET`);
+      const inspLine = wrapText(`Inspectores: ${(insp.inspectors || []).join(', ')}`, 92)[0] || '';
+      curPage.cmds.push(`BT /F1 9 Tf 0.8 0.85 0.92 rg ${M} ${H - 63} Td (${pdfEscape(inspLine)}) Tj ET`);
+      y = H - 96;
 
       if (insp.obs) {
-        addText('OBSERVACION GENERAL DE INGRESO:', 10, true);
-        wrapText(insp.obs, 88).forEach(l => addText(l, 9.5, false));
+        addText('OBSERVACION GENERAL DE INGRESO:', 9.5, true);
+        wrapText(insp.obs, 90).forEach(l => addText(l, 9, false));
+        y -= 6;
+      }
+
+      const entryAnswered = (insp.entryChecks || []).filter(isItemAnsweredOrDetailed);
+      if (entryAnswered.length) {
+        ensureSpace(34);
+        addRect(M, y - 4, W - M * 2, 18, 0.99, 0.95, 0.82);
+        curPage.cmds.push(`BT /F2 10.5 Tf 0.45 0.28 0.02 rg ${M + 6} ${y + 1} Td (${pdfEscape('AUTOVERIFICACION PERSONAL DEL INSPECTOR (SEGURIDAD - SECCION A)')}) Tj ET`);
+        y -= 22;
+        entryAnswered.forEach(addPdfItem);
         y -= 6;
       }
 
       if ((insp.entryPhotos || []).length) {
-        addText('FOTOS DE INGRESO / EPP:', 10.5, true);
-        insp.entryPhotos.forEach((p, idx) => addPhoto(p, `Ingreso #${idx + 1} (${p.time}) - ${p.comment || 'Sin comentario'}`));
+        addText('FOTOS DE INGRESO / EPP:', 10, true);
+        insp.entryPhotos.forEach((p, idx) => addPhoto(p, `Ingreso #${idx + 1} (${p.time || ''}) - ${p.comment || 'Sin comentario'}`));
+        y -= 4;
       }
 
-      insp.sectors.forEach((s, sIdx) => {
-        ensureSpace(40);
-        addRect(M, y - 4, W - M * 2, 18, 0.94, 0.96, 0.98);
-        curPage.cmds.push(`BT /F2 11 Tf 0.06 0.09 0.16 rg ${M + 6} ${y + 1} Td (${pdfEscape(`${sIdx + 1}. SECTOR: ${s.name}  (${s.closedAt || s.startedAt})`)}) Tj ET`);
+      (insp.sectors || []).forEach((s, sIdx) => {
+        ensureSpace(44);
+        const loc = sectorLocationLabel(s, insp);
+        const typeLbl = TYPE_LABELS[s.type] || 'Ambas';
+        addRect(M, y - 4, W - M * 2, 20, 0.93, 0.96, 0.99);
+        curPage.cmds.push(`BT /F2 10.5 Tf 0.06 0.09 0.16 rg ${M + 6} ${y + 2} Td (${pdfEscape(`${sIdx + 1}. ${loc}  [${typeLbl}]`)}) Tj ET`);
         y -= 22;
+        if (s.closedAt || s.startedAt) addText(`Fecha/hora: ${s.closedAt || s.startedAt}`, 8, false, M + 4, 0.4, 0.45, 0.52);
 
-        s.items.filter(i => i.status || (i.selectedFortifications && i.selectedFortifications.length)).forEach(item => {
-          const isFail = item.status === 'Hallazgo';
-          const statusStr = item.status ? `[${item.status}${isFail ? ' - ' + item.severity : ''}] ` : '';
-          wrapText(`[${item.cat}] ${statusStr}${item.label}`, 86).forEach(l =>
-            addText(l, 9.5, isFail, M + 4, isFail ? 0.78 : 0.1, isFail ? 0.12 : 0.16, isFail ? 0.12 : 0.24)
-          );
-          if (item.selectedFortifications && item.selectedFortifications.length) {
-            wrapText(`   Fortificaciones: ${item.selectedFortifications.join(', ')}`, 84).forEach(l => addText(l, 9, false, M + 8, 0.35, 0.18, 0.55));
-          }
-          if (item.note) wrapText(`   Detalle: ${item.note}`, 84).forEach(l => addText(l, 9, false, M + 8, 0.3, 0.35, 0.42));
-        });
+        const visItems = (s.type ? getSectorVisibleItems(s) : (s.items || [])).filter(isItemAnsweredOrDetailed);
+        visItems.forEach(addPdfItem);
 
-        if (s.generalComment) { y -= 3; wrapText(`Comentario del sector: ${s.generalComment}`, 86).forEach(l => addText(l, 9.5, false)); }
-        if (s.photos.length) { y -= 4; s.photos.forEach((p, pIdx) => addPhoto(p, `Foto #${pIdx + 1} (${p.time}) [${p.tag}] - ${p.comment || 'Sin comentario'}`)); }
+        if (s.generalComment) {
+          y -= 3;
+          wrapText(`Comentario general del sector: ${s.generalComment}`, 88).forEach(l => addText(l, 9, false));
+        }
+        if ((s.photos || []).length) {
+          y -= 4;
+          s.photos.forEach((p, pIdx) => addPhoto(p, `Foto general #${pIdx + 1} (${p.time || ''}) - ${p.comment || 'Sin comentario'}`));
+        }
         y -= 10;
       });
+
+      // Signatures section
+      const sigInspectors = (insp.inspectors && insp.inspectors.length) ? insp.inspectors : ['Inspector'];
+      const sigRows = Math.ceil(sigInspectors.length / 2);
+      ensureSpace(34 + sigRows * 56);
+      y -= 8;
+      addText('FIRMAS DE INSPECTORES:', 9.5, true);
+      y -= 30;
+      for (let i = 0; i < sigInspectors.length; i += 2) {
+        ensureSpace(48);
+        const colW = 225;
+        addLine(M, y, M + colW, y);
+        curPage.cmds.push(`BT /F1 8.5 Tf 0.15 0.2 0.3 rg ${M} ${y - 12} Td (${pdfEscape(sigInspectors[i])}) Tj ET`);
+        if (sigInspectors[i + 1]) {
+          const x2 = W - M - colW;
+          addLine(x2, y, x2 + colW, y);
+          curPage.cmds.push(`BT /F1 8.5 Tf 0.15 0.2 0.3 rg ${x2} ${y - 12} Td (${pdfEscape(sigInspectors[i + 1])}) Tj ET`);
+        }
+        y -= 50;
+      }
 
       const enc = new TextEncoder();
       const chunks = [];
@@ -1106,35 +2659,57 @@
       return new Blob(chunks, { type: 'application/pdf' });
     }
 
+    function renderPrintTableRows(items) {
+      if (!items.length) return '<tr><td colspan="4">Sin ítems registrados</td></tr>';
+      return items.map(i => `
+        <tr>
+          <td>${escapeHtml(i.cat)}${i.num ? ` #${i.num}` : ''}</td>
+          <td>${i.title ? `<strong>${escapeHtml(i.title)}:</strong> ` : ''}${escapeHtml(i.label)}</td>
+          <td style="font-weight:700;color:${i.status==='No'||i.status==='Hallazgo'?'#dc2626':i.status==='Sí'||i.status==='OK'?'#059669':'#475569'};">${escapeHtml(i.status || '—')}${i.severity ? ` (${escapeHtml(i.severity)})` : ''}</td>
+          <td>
+            ${(i.selectedFortifications && i.selectedFortifications.length) ? `<strong>Fortificación:</strong> ${escapeHtml(i.selectedFortifications.join(', '))}<br/>` : ''}
+            ${escapeHtml(i.note || '')}
+            ${(i.photos && i.photos.length) ? `<div class="pdf-thumbs">${i.photos.map(p => `<img src="${p.dataUrl}" />`).join('')}</div>` : ''}
+          </td>
+        </tr>`).join('');
+    }
+
     function buildPrintableHtml(insp) {
+      const entryAnswered = (insp.entryChecks || []).filter(isItemAnsweredOrDetailed);
+      const sigInspectors = (insp.inspectors && insp.inspectors.length) ? insp.inspectors : ['Inspector'];
       return `
         <div style="border-bottom:3px solid #f59e0b;padding-bottom:10px;margin-bottom:12px;">
           <h1>INFORME DE INSPECCIÓN EN MINA</h1>
-          <div><strong>Mina:</strong> ${escapeHtml(insp.mina)} &nbsp;|&nbsp; <strong>Veta:</strong> ${escapeHtml(insp.veta)} &nbsp;|&nbsp; <strong>Nivel:</strong> ${escapeHtml(insp.nivel)}</div>
-          <div><strong>Inspectores:</strong> ${escapeHtml((insp.inspectors || []).join(', '))} &nbsp;|&nbsp; <strong>Ingreso:</strong> ${escapeHtml((insp.fecha || '').replace('T', ' '))}</div>
+          <div><strong>Ingreso:</strong> ${escapeHtml((insp.fecha || '').replace('T', ' '))} &nbsp;|&nbsp; <strong>Sectores / Niveles:</strong> ${(insp.sectors || []).length}</div>
+          <div><strong>Inspectores:</strong> ${escapeHtml((insp.inspectors || []).join(', '))}</div>
           ${insp.obs ? `<div style="margin-top:6px;"><strong>Observación de ingreso:</strong> ${escapeHtml(insp.obs)}</div>` : ''}
         </div>
+        ${entryAnswered.length ? `
+          <h2>Autoverificación Personal del Inspector (Seguridad — Sección A)</h2>
+          <table>
+            <thead><tr><th>Cat.</th><th>Ítem</th><th>Estado</th><th>Comentario / Fotos</th></tr></thead>
+            <tbody>${renderPrintTableRows(entryAnswered)}</tbody>
+          </table>
+        ` : ''}
         ${(insp.entryPhotos || []).length ? `
           <h2>Fotos de Ingreso / EPP (${insp.entryPhotos.length})</h2>
-          ${insp.entryPhotos.map((p, idx) => `<div class="pdf-photo-row"><img src="${p.dataUrl}" /><div><strong>Ingreso #${idx+1}</strong> (${p.time})<br/>${escapeHtml(p.comment || 'Sin comentario')}</div></div>`).join('')}
+          ${insp.entryPhotos.map((p, idx) => `<div class="pdf-photo-row"><img src="${p.dataUrl}" /><div><strong>Ingreso #${idx+1}</strong> (${escapeHtml(p.time || '')})<br/>${escapeHtml(p.comment || 'Sin comentario')}</div></div>`).join('')}
         ` : ''}
-        ${insp.sectors.map((s, sIdx) => `
-          <h2>${sIdx + 1}. SECTOR: ${escapeHtml(s.name)} (${s.closedAt || s.startedAt})</h2>
-          <table>
-            <thead><tr><th>Categoría</th><th>Ítem</th><th>Estado</th><th>Detalle / Fortificaciones</th></tr></thead>
-            <tbody>
-              ${s.items.filter(i => i.status || (i.selectedFortifications && i.selectedFortifications.length)).map(i => `
-                <tr>
-                  <td>${i.cat}</td>
-                  <td>${i.label}</td>
-                  <td style="font-weight:700;color:${i.status==='Hallazgo'?'#dc2626':i.status==='OK'?'#059669':'#475569'};">${i.status || '—'}${i.status==='Hallazgo' ? ` (${i.severity})` : ''}</td>
-                  <td>${(i.selectedFortifications && i.selectedFortifications.length) ? `<strong>Tipos:</strong> ${escapeHtml(i.selectedFortifications.join(', '))}<br/>` : ''}${escapeHtml(i.note || '')}</td>
-                </tr>`).join('') || '<tr><td colspan="4">Sin ítems marcados</td></tr>'}
-            </tbody>
-          </table>
-          ${s.generalComment ? `<p><strong>Comentario del sector:</strong> ${escapeHtml(s.generalComment)}</p>` : ''}
-          ${s.photos.map((p, pIdx) => `<div class="pdf-photo-row"><img src="${p.dataUrl}" /><div><strong>Foto #${pIdx+1}</strong> (${p.time}) — <em>${p.tag}</em><br/>${escapeHtml(p.comment || 'Sin comentario')}</div></div>`).join('')}
-        `).join('')}
+        ${(insp.sectors || []).map((s, sIdx) => {
+          const vis = (s.type ? getSectorVisibleItems(s) : (s.items || [])).filter(isItemAnsweredOrDetailed);
+          return `
+            <h2>${sIdx + 1}. ${escapeHtml(sectorLocationLabel(s, insp))} [${escapeHtml(TYPE_LABELS[s.type] || 'Ambas')}] — ${escapeHtml(s.closedAt || s.startedAt || '')}</h2>
+            <table>
+              <thead><tr><th>Cat.</th><th>Ítem</th><th>Estado</th><th>Comentario / Fortificación / Fotos</th></tr></thead>
+              <tbody>${renderPrintTableRows(vis)}</tbody>
+            </table>
+            ${s.generalComment ? `<p><strong>Comentario general:</strong> ${escapeHtml(s.generalComment)}</p>` : ''}
+            ${(s.photos || []).map((p, pIdx) => `<div class="pdf-photo-row"><img src="${p.dataUrl}" /><div><strong>Foto general #${pIdx+1}</strong> (${escapeHtml(p.time || '')})<br/>${escapeHtml(p.comment || 'Sin comentario')}</div></div>`).join('')}
+          `;
+        }).join('')}
+        <div class="pdf-sigs">
+          ${sigInspectors.map(name => `<div class="pdf-sig-box"><strong>${escapeHtml(name)}</strong><br/>Firma Inspector</div>`).join('')}
+        </div>
       `;
     }
 
@@ -1146,7 +2721,9 @@
         const blob = buildOfflinePdfBlob(insp);
         const url = URL.createObjectURL(blob);
         state.lastPdfBlobUrl = url;
-        const filename = `Inspeccion_${insp.mina.replace(/\W+/g, '_')}_${insp.nivel.replace(/\W+/g, '_')}.pdf`;
+        const datePart = (insp.fecha || new Date().toISOString()).slice(0, 10);
+        const firstMina = ((insp.sectors && insp.sectors[0] && insp.sectors[0].mina) || insp.mina || 'Mina').replace(/\W+/g, '_');
+        const filename = `Inspeccion_${firstMina}_${datePart}.pdf`;
 
         const link = document.getElementById('pdfDirectLink');
         link.href = url;
@@ -1186,7 +2763,10 @@
       await openDB();
       state.inspections = await getAllInspectionsDB();
       const inProg = state.inspections.find(i => i.status === 'in_progress');
-      if (inProg) { state.activeId = inProg.id; state.currentSector = null; }
+      if (inProg) {
+        state.activeId = inProg.id;
+        state.currentSector = inProg.draftSector ? JSON.parse(JSON.stringify(inProg.draftSector)) : null;
+      }
       render();
     })();
   </script>
