@@ -1,4 +1,4 @@
-const CACHE_NAME = 'inspecciones-v6';
+const CACHE_NAME = 'inspecciones-v7';
 const ASSETS = [
   './',
   './index.html',
