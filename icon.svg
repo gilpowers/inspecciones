@@ -1,8 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#0f172a"/>
-  <path d="M96 312c0-96 72-176 160-176s160 80 160 176v20H96v-20z" fill="#f59e0b"/>
-  <rect x="228" y="108" width="56" height="140" rx="16" fill="#fbbf24"/>
-  <rect x="64" y="322" width="384" height="44" rx="22" fill="#d97706"/>
-  <circle cx="256" cy="228" r="26" fill="#0f172a"/>
-  <path d="M180 410h152" stroke="#94a3b8" stroke-width="20" stroke-linecap="round"/>
+  <defs>
+    <mask id="pas-icon-cut">
+      <rect width="512" height="512" fill="#000"/>
+      <rect x="86" y="86" width="340" height="340" rx="64" fill="#fff"/>
+      <path d="M150.6,79.2 C228.8,99.6 330.8,167.6 432.8,262.8 L395.4,310.4 L334.2,273.0 C317.2,262.8 307.0,266.2 293.4,286.6 L188.0,432.8 L99.6,432.8 L245.8,252.6 C266.2,228.8 266.2,201.6 239.0,171.0 C208.4,137.0 167.6,103.0 123.4,79.2 Z" fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#0b4875"/>
+  <rect x="86" y="86" width="340" height="340" rx="64" fill="#ffffff" mask="url(#pas-icon-cut)"/>
 </svg>
